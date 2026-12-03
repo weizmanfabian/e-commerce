@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tercera propuesta · Tienda RTI</title>
+  <title>Tienda RTI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
 
     a { color: inherit; }
 
-    button, input, select { font: inherit; color: inherit; }
+    button, input, select, textarea { font: inherit; color: inherit; }
 
     :focus-visible {
       outline: 2px solid var(--red);
@@ -56,31 +56,9 @@
       border: 0;
     }
 
-    .frame {
-      max-width: 76rem;
-      margin: 0 auto;
-      padding: var(--space-6) var(--space-4) 5rem;
-    }
+    .frame { margin: 0; }
 
-    .intro h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      line-height: 1.2;
-    }
-
-    .intro p {
-      margin: var(--space-2) 0 0;
-      max-width: 44rem;
-      color: var(--muted);
-    }
-
-    .store {
-      margin-top: var(--space-5);
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 0.75rem;
-      overflow: hidden;
-    }
+    .store { background: var(--white); }
 
     .promo {
       display: flex;
@@ -106,6 +84,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-end;
       gap: var(--space-3);
       margin-left: auto;
     }
@@ -130,7 +109,7 @@
       cursor: pointer;
     }
 
-    .logo { display: block; height: 2.75rem; width: auto; }
+    .logo { display: block; height: 5.25rem; width: auto; }
 
     .legal {
       margin: 0.2rem 0 0;
@@ -194,6 +173,25 @@
 
     .cart-count[hidden] { display: none; }
 
+    .top-actions { display: flex; align-items: center; gap: var(--space-3); }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 3rem;
+      padding: 0 1rem;
+      border-radius: 0.5rem;
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: inset 0 0 0 1.5px var(--navy);
+    }
+
+    .contact-link:hover { background: var(--paper); }
+
+    .contact-link:active { transform: scale(0.96); }
+
     .phones { margin: 0; color: var(--white); font-size: 0.8125rem; }
 
     .socials { display: flex; align-items: center; gap: var(--space-2); }
@@ -219,19 +217,55 @@
 
     .whatsapp-icon:hover { background: var(--whatsapp-dark); }
 
-    .catalog { background: var(--red); color: var(--white); border-top: 3px solid var(--navy); }
+    .catalog {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background: var(--red);
+      color: var(--white);
+      border-top: 3px solid var(--navy);
+      box-shadow: 0 1px 0 rgba(28, 26, 82, 0.18);
+    }
 
     .catalog-toggle {
       display: none;
-      width: 100%;
+      align-items: center;
+      gap: var(--space-2);
       min-height: 2.75rem;
       border: 0;
-      background: var(--red);
+      background: transparent;
       color: var(--white);
       font-family: Montserrat, Poppins, sans-serif;
       font-weight: 600;
       cursor: pointer;
     }
+
+    .menu-bars {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 1rem;
+      height: 0.7rem;
+    }
+
+    .menu-bars span { display: block; height: 2px; background: currentColor; }
+
+    .menu-panel { display: contents; }
+
+    .menu-panel-head,
+    .menu-contact { display: none; }
+
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 7;
+      background: rgba(28, 26, 82, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 320ms var(--ease), visibility 320ms;
+    }
+
+    .menu-backdrop.is-open { opacity: 1; visibility: visible; }
 
     .menu-row {
       display: flex;
@@ -812,7 +846,49 @@
 
     .service-link:hover { background: var(--red); }
 
-    .footnote { margin: var(--space-4) 0 0; color: var(--muted); font-size: 0.875rem; }
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(16rem, 1.2fr);
+      gap: var(--space-6);
+      padding: var(--space-6);
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+    }
+
+    .contact h2 { margin: 0 0 var(--space-2); font-size: 1.5rem; }
+
+    .contact-copy p { margin: 0; max-width: 22rem; color: var(--muted); }
+
+    .contact-form { display: grid; gap: var(--space-3); }
+
+    .field { display: grid; gap: var(--space-1); }
+
+    .field label { font-size: 0.875rem; font-weight: 600; }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      min-height: 2.75rem;
+      padding: var(--space-2) var(--space-3);
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      background: var(--white);
+      font-weight: 400;
+    }
+
+    .field textarea { min-height: 7rem; resize: vertical; }
+
+    .field input:focus,
+    .field textarea:focus { outline: none; border-color: var(--navy); }
+
+    .field-error { margin: 0; color: var(--red); font-size: 0.8125rem; }
+
+    .field-error[hidden],
+    .contact-done[hidden] { display: none; }
+
+    .contact-done { margin: 0; color: var(--navy); font-weight: 600; }
+
+    .contact-form .primary { justify-self: start; padding: 0 var(--space-5); }
 
     .home { margin: calc(var(--stage-y) * -1) calc(var(--stage-x) * -1) 0; }
 
@@ -1021,23 +1097,85 @@
       }
 
       .buy:active, .primary:active, .on-photo:active, .on-navy:active, .service-link:active,
-      .ask:active, .cart-button:active, .chip:active, .door:hover img { transform: none; }
+      .ask:active, .cart-button:active, .contact-link:active, .chip:active, .door:hover img { transform: none; }
     }
 
     @media (max-width: 60rem) {
       .promo { padding-inline: var(--space-4); }
-      .promo-side { margin-left: 0; }
-      .top { grid-template-columns: 1fr auto; }
-      .search { grid-column: 1 / -1; }
+      .top {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "lockup actions" "search search";
+      }
+      .top > :first-child { grid-area: lockup; }
+      .search { grid-area: search; }
+      .top-actions { grid-area: actions; }
       .layout, .product { grid-template-columns: 1fr; }
       .filters { display: none; position: static; }
       .filters.is-open { display: grid; }
       .filter-toggle { display: inline-flex; align-items: center; padding: 0 var(--space-4); }
-      .catalog-toggle { display: block; }
-      .menu-row { display: none; flex-direction: column; padding-bottom: var(--space-2); }
-      .catalog.is-open .menu-row { display: flex; }
-      .submenu, .item:hover > .submenu { position: static; opacity: 1; visibility: visible; transform: none; display: none; box-shadow: none; }
+      .logo { height: 4rem; }
+      .catalog { display: flex; align-items: center; }
+      .catalog-toggle { display: inline-flex; margin: 0.35rem var(--space-4); padding: 0 var(--space-2); }
+      .menu-panel {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        z-index: 8;
+        top: 0;
+        left: 0;
+        width: min(20rem, 86vw);
+        height: 100%;
+        height: 100dvh;
+        background: var(--white);
+        color: var(--navy);
+        transform: translateX(-100%);
+        transition: transform 320ms var(--ease);
+        overflow: auto;
+        box-shadow: 12px 0 28px rgba(28, 26, 82, 0.16);
+      }
+      .catalog.is-open { z-index: 8; }
+      .catalog.is-open .menu-panel { transform: none; }
+      .menu-panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        gap: var(--space-3);
+        padding: var(--space-4);
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+      }
+      .menu-panel-head p { margin: 0; font-family: Montserrat, Poppins, sans-serif; font-weight: 600; }
+      .menu-row { display: flex; flex-direction: column; padding: var(--space-2) 0; }
+      .label { width: 100%; justify-content: space-between; color: var(--navy); white-space: normal; }
+      .menu-contact {
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
+        margin-top: auto;
+        padding: var(--space-4);
+        border-top: 1px solid var(--line);
+        color: var(--navy);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .submenu,
+      .item:hover > .submenu,
+      .submenu.columns {
+        position: static;
+        min-width: 0;
+        columns: 1;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        display: none;
+        box-shadow: none;
+        background: var(--paper);
+      }
       .item.is-open > .submenu { display: block; }
+      .contact { grid-template-columns: 1fr; padding: var(--space-4); }
       .stage { --stage-x: var(--space-4); --stage-y: var(--space-4); padding: var(--space-4); }
       .hero { height: 14rem; }
       .hero-arrow { top: 40%; }
@@ -1055,6 +1193,12 @@
       .doors, .best-grid { grid-template-columns: 1fr; }
     }
 
+    @media (max-width: 36rem) {
+      .top { grid-template-areas: "lockup lockup" "actions actions" "search search"; }
+      .logo { height: 4.5rem; }
+      .top-actions { justify-content: flex-start; }
+    }
+
     @media (max-width: 60rem) {
       body { padding-bottom: 4.5rem; }
       .rail {
@@ -1062,29 +1206,35 @@
         right: max(var(--space-3), env(safe-area-inset-right));
         bottom: max(var(--space-3), env(safe-area-inset-bottom));
         grid-auto-flow: column;
+        padding: 0.35rem;
+        border-radius: 999px;
+        background: var(--white);
+        box-shadow: 0 8px 24px rgba(28, 26, 82, 0.28);
       }
       .rail-button, .rail-link {
         width: auto;
         min-height: 2.75rem;
         padding: 0 var(--space-4);
         border-radius: 999px;
-        box-shadow: 0 6px 18px rgba(28, 26, 82, 0.22);
+        box-shadow: none;
         writing-mode: horizontal-tb;
         transform: none;
       }
+      .rail-button {
+        background: var(--white);
+        color: var(--navy);
+        box-shadow: inset 0 0 0 1.5px var(--navy);
+      }
+      .rail-button:hover { background: var(--paper); }
+      .rail-link { background: var(--whatsapp); color: var(--white); }
     }
   </style>
 </head>
 <body>
   <div class="frame">
-    <header class="intro">
-      <h1>Tercera propuesta de la tienda</h1>
-      <p>En evaluación. La entrada muestra un carrusel, cuatro puertas y los cuatro más pedidos. La barra, los filtros, la ficha y el panel de servicios siguen las propuestas anteriores.</p>
-    </header>
-
     <div class="store">
       <div class="promo">
-        <a class="promo-link" href="https://wa.me/573132688245" target="_blank" rel="noopener noreferrer">¿No lo encuentras con unidades? Lo cotizamos por WhatsApp.</a>
+        <a class="promo-link" href="https://wa.me/573132688245" target="_blank" rel="noopener noreferrer">¿No lo ves disponible? Te lo cotizamos por WhatsApp.</a>
         <div class="promo-side">
           <p class="phones">Ventas 313 268 8245 · 316 605 0548</p>
           <div class="socials">
@@ -1098,6 +1248,7 @@
       </div>
       <div class="top">
         <div>
+          <h1 class="visually-hidden">Tienda RTI</h1>
           <button class="lockup home-link" type="button" id="home-button" aria-label="Inicio">
             <img class="logo" src="imagenes/logo-rti-2023.gif" alt="" width="150" height="74">
           </button>
@@ -1106,19 +1257,33 @@
         <form class="search" role="search">
           <label class="visually-hidden" for="query">Buscar</label>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
-          <input id="query" type="search" placeholder="Buscar por producto o marca">
+          <input id="query" type="search" placeholder="Busca por producto o marca">
         </form>
-        <button type="button" class="cart-button" id="cart-button" aria-label="Carrito, 0 productos">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 8h-12z"/><path d="M6 7L5 4H2"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
-          <span>Carrito</span>
-          <span class="cart-count" id="cart-count" hidden>0</span>
-        </button>
+        <div class="top-actions">
+          <a class="contact-link" href="#contacto">Contacto</a>
+          <button type="button" class="cart-button" id="cart-button" aria-label="Carrito, 0 productos">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 8h-12z"/><path d="M6 7L5 4H2"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+            <span>Carrito</span>
+            <span class="cart-count" id="cart-count" hidden>0</span>
+          </button>
+        </div>
       </div>
 
       <nav class="catalog" aria-label="Catálogo">
-        <button class="catalog-toggle" type="button" aria-expanded="false" aria-controls="catalogo">Catálogo</button>
-        <ul class="menu-row" id="catalogo"></ul>
+        <button class="catalog-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+          <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          Menú
+        </button>
+        <div class="menu-panel" id="menu-panel">
+          <div class="menu-panel-head">
+            <p>Menú</p>
+            <button class="close-panel" type="button" id="close-menu" aria-label="Cerrar menú">×</button>
+          </div>
+          <ul class="menu-row" id="catalogo"></ul>
+          <a class="menu-contact" href="#contacto">Contacto</a>
+        </div>
       </nav>
+      <div class="menu-backdrop" id="menu-backdrop" hidden></div>
 
       <div class="stage">
         <div class="home" id="home">
@@ -1128,8 +1293,8 @@
                 <img src="imagenes/v3/hero-catalogo.jpg" alt="Dos portátiles sobre un escritorio de oficina" fetchpriority="high" decoding="async">
                 <div class="slide-copy">
                   <p class="kicker">Catálogo</p>
-                  <h2>Equipos para la empresa</h2>
-                  <p>Portátiles, impresoras, redes y punto de venta en un solo catálogo.</p>
+                  <h2>Equipos para tu empresa</h2>
+                  <p>Portátiles, impresoras, redes y punto de venta, en un solo lugar.</p>
                   <button class="on-photo" type="button" data-family="computo" data-group="">Ver el catálogo</button>
                 </div>
               </article>
@@ -1138,7 +1303,7 @@
                 <div class="slide-copy">
                   <p class="kicker">Impresión</p>
                   <h2>Impresoras y suministros</h2>
-                  <p>Tinta, tóner y equipos listos para el puesto.</p>
+                  <p>Tinta, tóner y equipos listos para el puesto de trabajo.</p>
                   <button class="on-photo" type="button" data-family="impresion" data-group="impresoras">Ver impresoras</button>
                 </div>
               </article>
@@ -1147,19 +1312,19 @@
                 <div class="slide-copy">
                   <p class="kicker">Caja</p>
                   <h2>Punto de venta</h2>
-                  <p>Terminales y lectores para la caja.</p>
+                  <p>Terminales y lectores para tu caja.</p>
                   <button class="on-photo" type="button" data-family="pos" data-group="">Ver punto de venta</button>
                 </div>
               </article>
             </div>
-            <button class="hero-arrow prev" type="button" aria-label="Escena anterior">‹</button>
-            <button class="hero-arrow next" type="button" aria-label="Escena siguiente">›</button>
+            <button class="hero-arrow prev" type="button" aria-label="Destacado anterior">‹</button>
+            <button class="hero-arrow next" type="button" aria-label="Destacado siguiente">›</button>
             <div class="hero-bar">
               <button id="pause-slides" type="button" aria-pressed="false">Pausa</button>
-              <div class="dots" role="group" aria-label="Escenas">
-                <button class="dot" type="button" aria-label="Escena 1" aria-current="true"></button>
-                <button class="dot" type="button" aria-label="Escena 2"></button>
-                <button class="dot" type="button" aria-label="Escena 3"></button>
+              <div class="dots" role="group" aria-label="Destacados">
+                <button class="dot" type="button" aria-label="Destacado 1" aria-current="true"></button>
+                <button class="dot" type="button" aria-label="Destacado 2"></button>
+                <button class="dot" type="button" aria-label="Destacado 3"></button>
               </div>
             </div>
           </section>
@@ -1171,28 +1336,28 @@
                 <img src="imagenes/v3/puerta-portatiles.jpg" alt="" loading="lazy" decoding="async">
                 <div class="door-copy">
                   <h3>Portátiles</h3>
-                  <button class="on-navy" type="button" data-family="computo" data-group="portatiles" aria-label="Ver la lista de Portátiles">Ver la lista</button>
+                  <button class="on-navy" type="button" data-family="computo" data-group="portatiles" aria-label="Ver Portátiles">Ver más</button>
                 </div>
               </article>
               <article class="door">
                 <img src="imagenes/v3/productos/6601201.jpg" alt="" loading="lazy" decoding="async">
                 <div class="door-copy">
                   <h3>Monitores</h3>
-                  <button class="on-navy" type="button" data-family="monitores" data-group="" aria-label="Ver la lista de Monitores">Ver la lista</button>
+                  <button class="on-navy" type="button" data-family="monitores" data-group="" aria-label="Ver Monitores">Ver más</button>
                 </div>
               </article>
               <article class="door">
                 <img src="imagenes/v3/puerta-impresoras.jpg" alt="" loading="lazy" decoding="async">
                 <div class="door-copy">
                   <h3>Impresoras</h3>
-                  <button class="on-navy" type="button" data-family="impresion" data-group="impresoras" aria-label="Ver la lista de Impresoras">Ver la lista</button>
+                  <button class="on-navy" type="button" data-family="impresion" data-group="impresoras" aria-label="Ver Impresoras">Ver más</button>
                 </div>
               </article>
               <article class="door">
                 <img src="imagenes/v3/puerta-pos.jpg" alt="" loading="lazy" decoding="async">
                 <div class="door-copy">
                   <h3>Punto de venta</h3>
-                  <button class="on-navy" type="button" data-family="pos" data-group="" aria-label="Ver la lista de Punto de venta">Ver la lista</button>
+                  <button class="on-navy" type="button" data-family="pos" data-group="" aria-label="Ver Punto de venta">Ver más</button>
                 </div>
               </article>
             </div>
@@ -1201,7 +1366,7 @@
           <section class="band reveal" aria-labelledby="best-title">
             <div class="band-head">
               <h2 id="best-title">Los más pedidos</h2>
-              <p>Cuatro ejemplos de lo que más sale. El precio se confirma al pedir.</p>
+              <p>Lo que más consultan las empresas. El precio se confirma al pedir.</p>
             </div>
             <div class="grid best-grid" id="best-grid"></div>
             <p class="added" id="home-added" aria-live="polite"></p>
@@ -1209,12 +1374,12 @@
 
           <section class="service-band reveal" aria-labelledby="services-home-title">
             <div>
-              <h2 id="services-home-title">Servicios, aparte del catálogo</h2>
-              <p>Talento TI y Fábrica de software no entran al carrito.</p>
+              <h2 id="services-home-title">Servicios para tu empresa</h2>
+              <p>Personas y software a la medida. Los cotizamos contigo.</p>
             </div>
             <div class="service-actions">
-              <a class="quiet" href="talento-ti.html?desde=v3">Talento TI</a>
-              <a class="quiet" href="fabrica-de-software.html?desde=v3">Fábrica de software</a>
+              <a class="quiet" href="talento-ti.html?desde=v3">Ver Talento TI</a>
+              <a class="quiet" href="fabrica-de-software.html?desde=v3">Ver Fábrica de software</a>
             </div>
           </section>
           <p class="close-home">
@@ -1233,7 +1398,7 @@
               <button class="filter-toggle buy" type="button" id="filter-toggle">Filtrar</button>
               <label class="visually-hidden" for="sort">Ordenar</label>
               <select class="sort" id="sort">
-                <option value="featured">Orden de la tienda</option>
+                <option value="featured">Recomendados</option>
                 <option value="price-asc">Menor precio</option>
                 <option value="price-desc">Mayor precio</option>
                 <option value="name">Nombre</option>
@@ -1258,11 +1423,11 @@
                 <h3>Marcas</h3>
                 <ul class="brand-list" id="brand-list"></ul>
               </div>
-              <label class="available"><input id="only-available" type="checkbox"> Con unidades</label>
+              <label class="available"><input id="only-available" type="checkbox"> Solo disponibles</label>
             </aside>
             <div>
               <div class="empty-state" id="empty" hidden>
-                <p id="empty-copy">Ningún producto coincide con este filtro.</p>
+                <p id="empty-copy">Ningún producto coincide con estos filtros.</p>
                 <button class="buy" type="button" id="clear-filters">Quitar filtros</button>
               </div>
               <div class="grid" id="grid"></div>
@@ -1275,8 +1440,32 @@
           <div class="product" id="product"></div>
         </section>
       </div>
+      <section class="contact" id="contacto" aria-labelledby="contact-title">
+        <div class="contact-copy">
+          <h2 id="contact-title">Contacto</h2>
+          <p>Cuéntanos qué necesitas. Te respondemos a ese correo.</p>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="contact-name">Nombre</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="80">
+            <p class="field-error" id="contact-name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="contact-email">Correo</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="120">
+            <p class="field-error" id="contact-email-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="contact-message">Mensaje</label>
+            <textarea id="contact-message" name="message" rows="4" required maxlength="500"></textarea>
+            <p class="field-error" id="contact-message-error" hidden></p>
+          </div>
+          <button class="primary" type="submit">Enviar</button>
+          <p class="contact-done" id="contact-done" role="status" hidden>¡Mensaje enviado!</p>
+        </form>
+      </section>
     </div>
-    <p class="footnote">Tercera propuesta para el equipo, 1 de diciembre de 2026. La tienda publicada sigue con la barra actual. Los precios y las fotos de esta página son de ejemplo.</p>
   </div>
 
   <div class="rail">
@@ -1291,12 +1480,12 @@
     </header>
     <article class="service-card">
       <h3>Talento TI</h3>
-      <p>Outsourcing de talento. Es un servicio para empresas y no entra al carrito.</p>
+      <p>Personal de tecnología, según lo que necesite tu empresa.</p>
       <a class="service-link" href="talento-ti.html?desde=v3">Ver Talento TI</a>
     </article>
     <article class="service-card">
       <h3>Fábrica de software</h3>
-      <p>Desarrollo a la medida. Quien busca un portátil sigue en el catálogo.</p>
+      <p>Desarrollamos el software de tu empresa, a tu medida.</p>
       <a class="service-link" href="fabrica-de-software.html?desde=v3">Ver Fábrica de software</a>
     </article>
   </aside>
@@ -1321,33 +1510,33 @@
       product("6601003", "Latitude 3540", "Dell", "computo", "portatiles", 3100000, 3, "Portátil con teclado en español.", [["Pantalla", "15.6\""], ["RAM", "8 GB"], ["Disco", "256 GB"], ["Teclado", "Español"]]),
       product("6601101", "ProDesk 400", "HP", "computo", "escritorio", 2100000, 4, "Torre para dejar en el escritorio.", [["Tipo", "Torre"], ["RAM", "16 GB"], ["Disco", "512 GB"], ["Sistema", "Windows"]]),
       product("6601102", "ThinkCentre M70", "Lenovo", "computo", "escritorio", 2400000, 2, "Equipo de escritorio compacto.", [["Tipo", "Mini"], ["RAM", "16 GB"], ["Disco", "512 GB"], ["Sistema", "Windows"]]),
-      product("6601201", "Monitor 24 pulgadas", "Dell", "monitores", "", 890000, 14, "Monitor de oficina. No es un televisor.", [["Tamaño", "24\""], ["Panel", "IPS"], ["Resolución", "Full HD"], ["Uso", "Oficina"]]),
+      product("6601201", "Monitor 24 pulgadas", "Dell", "monitores", "", 890000, 14, "Monitor de oficina, para el día a día.", [["Tamaño", "24\""], ["Panel", "IPS"], ["Resolución", "Full HD"], ["Uso", "Oficina"]]),
       product("6601202", "Monitor 27 pulgadas", "Samsung", "monitores", "", 1100000, 6, "Pantalla para el puesto de trabajo.", [["Tamaño", "27\""], ["Panel", "IPS"], ["Resolución", "QHD"], ["Uso", "Oficina"]]),
-      product("6601203", "Pantalla comercial 55 pulgadas", "Samsung", "monitores", "", 3100000, 0, "Pantalla para sala o vidriera. Hoy sin unidades.", [["Tamaño", "55\""], ["Uso", "Comercial"], ["Resolución", "4K"]]),
+      product("6601203", "Pantalla comercial 55 pulgadas", "Samsung", "monitores", "", 3100000, 0, "Pantalla para sala o vidriera.", [["Tamaño", "55\""], ["Uso", "Comercial"], ["Resolución", "4K"]]),
       product("6601301", "Mouse inalámbrico", "HP", "computo", "accesorios", 89000, 20, "Accesorio de escritorio.", [["Conexión", "Inalámbrica"], ["Sensor", "Óptico"], ["Uso", "Escritorio"]]),
-      product("6601303", "Combo teclado y mouse", "Dell", "computo", "accesorios", 75000, 24, "Accesorio de escritorio, con unidades.", [["Conexión", "Inalámbrica"], ["Incluye", "Teclado y mouse"], ["Uso", "Escritorio"]]),
-      product("6601302", "Base de conexión", "Lenovo", "computo", "accesorios", 420000, 0, "Base para el portátil. Hoy sin unidades.", [["Puertos", "USB-C"], ["Video", "HDMI"], ["Red", "Ethernet"], ["Uso", "Portátil"]]),
+      product("6601303", "Combo teclado y mouse", "Dell", "computo", "accesorios", 75000, 24, "Teclado y mouse para el puesto.", [["Conexión", "Inalámbrica"], ["Incluye", "Teclado y mouse"], ["Uso", "Escritorio"]]),
+      product("6601302", "Base de conexión", "Lenovo", "computo", "accesorios", 420000, 0, "Base para conectar el portátil al puesto.", [["Puertos", "USB-C"], ["Video", "HDMI"], ["Red", "Ethernet"], ["Uso", "Portátil"]]),
       product("6601401", "Cable HDMI 2 m", "HP", "computo", "cables", 45000, 30, "Cable de video para el monitor o el televisor.", [["Largo", "2 m"], ["Conector", "HDMI"], ["Uso", "Video"]]),
       product("6602001", "EcoTank L3250", "Epson", "impresion", "impresoras", 1450000, 7, "Impresora de tinta continua.", [["Tecnología", "Tinta continua"], ["Color", "Sí"], ["Conexión", "Wi-Fi"]]),
       product("6602002", "HL-L2400", "Brother", "impresion", "impresoras", 980000, 4, "Impresora láser monocromática.", [["Tecnología", "Láser"], ["Color", "No"], ["Velocidad", "30 ppm"]]),
       product("6602101", "Tóner TN-2370", "Brother", "impresion", "suministros", 220000, 30, "Suministro para la impresora láser.", [["Tipo", "Tóner"], ["Rendimiento", "2.600 pág."], ["Color", "Negro"]]),
       product("6602102", "Tinta 544 negra", "Epson", "impresion", "suministros", 89000, 18, "Botella de tinta.", [["Tipo", "Tinta"], ["Presentación", "Botella"], ["Color", "Negro"]]),
-      product("6602201", "Escáner de documentos", "Epson", "impresion", "escaneres", 890000, 4, "Escáner con alimentador, dentro de Impresoras.", [["Tipo", "Documentos"], ["Alimentador", "Sí"], ["Conexión", "USB"]]),
+      product("6602201", "Escáner de documentos", "Epson", "impresion", "escaneres", 890000, 4, "Escáner de documentos, con alimentador.", [["Tipo", "Documentos"], ["Alimentador", "Sí"], ["Conexión", "USB"]]),
       product("6603001", "Switch 24 puertos", "Cisco", "redes", "switches", 1890000, 6, "Switch para el cuarto de red.", [["Puertos", "24"], ["Velocidad", "Gigabit"], ["Montaje", "Rack"]]),
       product("6603002", "Access point", "Cisco", "redes", "inalambricas", 760000, 9, "Punto de acceso inalámbrico.", [["Banda", "Wi-Fi 6"], ["Montaje", "Techo"], ["PoE", "Sí"]]),
       product("6603003", "Rack 12U", "HP", "redes", "poder", 640000, 3, "Gabinete de piso pequeño.", [["Altura", "12U"], ["Puerta", "Vidrio"], ["Uso", "Pared"]]),
       product("6603101", "Multitoma de 6 salidas", "APC", "redes", "poder", 44000, 40, "Protección eléctrica para el puesto.", [["Salidas", "6"], ["Uso", "Escritorio"], ["Protección", "Picos"]]),
       product("6604001", "Terminal de punto de venta", "Zebra", "pos", "terminales", 2100000, 2, "Equipo de caja.", [["Uso", "Caja"], ["Pantalla", "Táctil"], ["Sistema", "Android"]]),
-      product("6604002", "Lector de código de barras", "Honeywell", "pos", "lectores", 540000, 11, "El lector no abre Celulares.", [["Tipo", "Pistola"], ["Lectura", "1D y 2D"], ["Conexión", "Inalámbrica"]]),
+      product("6604002", "Lector de código de barras", "Honeywell", "pos", "lectores", 540000, 11, "Lector de códigos para la caja.", [["Tipo", "Pistola"], ["Lectura", "1D y 2D"], ["Conexión", "Inalámbrica"]]),
       product("6605001", "PowerEdge T150", "Dell", "servidores", "servidores", 8900000, 1, "Servidor de torre.", [["Formato", "Torre"], ["Procesador", "Xeon"], ["RAM", "16 GB"], ["Bahías", "2"]]),
-      product("6605002", "Disco de estado sólido 1 TB", "Samsung", "servidores", "almacenamiento", 420000, 15, "Almacenamiento, dentro de Servidores.", [["Tipo", "SSD"], ["Capacidad", "1 TB"], ["Formato", "2.5\""]]),
+      product("6605002", "Disco de estado sólido 1 TB", "Samsung", "servidores", "almacenamiento", 420000, 15, "Disco para servidor o equipo de escritorio.", [["Tipo", "SSD"], ["Capacidad", "1 TB"], ["Formato", "2.5\""]]),
       product("6605003", "Memoria 32 GB", "HP", "servidores", "componentes", 310000, 8, "Componente de servidor.", [["Tipo", "DDR4"], ["Capacidad", "32 GB"], ["Uso", "Servidor"]]),
-      product("6606001", "Galaxy A16", "Samsung", "celulares", "", 1200000, 12, "Teléfono. El lector no entra en esta lista.", [["Pantalla", "6.7\""], ["Almacenamiento", "128 GB"], ["Cámara", "50 MP"]]),
+      product("6606001", "Galaxy A16", "Samsung", "celulares", "", 1200000, 12, "Teléfono para el día a día.", [["Pantalla", "6.7\""], ["Almacenamiento", "128 GB"], ["Cámara", "50 MP"]]),
       product("6606002", "iPhone 13", "Apple", "celulares", "", 4200000, 3, "Teléfono Apple.", [["Pantalla", "6.1\""], ["Almacenamiento", "128 GB"], ["Cámara", "12 MP"]]),
-      product("6607001", "iPad 10", "Apple", "computo", "tablets", 2100000, 4, "Tablet, dentro de Computadores.", [["Pantalla", "10.9\""], ["Almacenamiento", "64 GB"], ["Conexión", "Wi-Fi"]]),
+      product("6607001", "iPad 10", "Apple", "computo", "tablets", 2100000, 4, "Tablet para llevar el trabajo.", [["Pantalla", "10.9\""], ["Almacenamiento", "64 GB"], ["Conexión", "Wi-Fi"]]),
       product("6607002", "Galaxy Tab A9", "Samsung", "computo", "tablets", 980000, 6, "Tablet Samsung.", [["Pantalla", "8.7\""], ["Almacenamiento", "64 GB"], ["Conexión", "Wi-Fi"]]),
-      product("6608001", "Televisor 55 pulgadas", "Samsung", "pantallas", "televisores", 2400000, 5, "El televisor. El monitor de oficina está en Monitores.", [["Tamaño", "55\""], ["Resolución", "4K"], ["Smart TV", "Sí"]]),
-      product("6608002", "Barra de sonido", "Samsung", "pantallas", "audio", 680000, 8, "Audio, dentro de Televisores.", [["Canales", "2.1"], ["Conexión", "Bluetooth"], ["Subwoofer", "Sí"]])
+      product("6608001", "Televisor 55 pulgadas", "Samsung", "pantallas", "televisores", 2400000, 5, "Televisor para sala de espera o recepción.", [["Tamaño", "55\""], ["Resolución", "4K"], ["Smart TV", "Sí"]]),
+      product("6608002", "Barra de sonido", "Samsung", "pantallas", "audio", 680000, 8, "Barra de sonido para el televisor.", [["Canales", "2.1"], ["Conexión", "Bluetooth"], ["Subwoofer", "Sí"]])
     ];
 
     var limits = priceLimits(products);
@@ -1447,6 +1636,7 @@
             choice.type = "button";
             choice.addEventListener("click", function () {
               item.classList.remove("is-open");
+              label.setAttribute("aria-expanded", "false");
               showListing(family.id, group[0]);
             });
             entry.append(choice);
@@ -1475,6 +1665,7 @@
         choice.type = "button";
         choice.addEventListener("click", function () {
           brandsItem.classList.remove("is-open");
+          brandsLabel.setAttribute("aria-expanded", "false");
           showBrand(brand);
         });
         entry.append(choice);
@@ -1538,6 +1729,7 @@
     }
 
     function showListing(familyId, groupId) {
+      setMenu(false);
       var leavingHome = selection.screen === "home";
       selection.screen = "listing";
       selection.family = familyId;
@@ -1550,6 +1742,7 @@
     }
 
     function showBrand(brand) {
+      setMenu(false);
       selection.screen = "listing";
       selection.family = "";
       selection.group = "";
@@ -1621,8 +1814,8 @@
       var empty = document.getElementById("empty");
       empty.hidden = found.length > 0;
       document.getElementById("empty-copy").textContent = categoryHasExamples(family)
-        ? "Ningún producto coincide con este filtro."
-        : "Esta subcategoría todavía no tiene productos de ejemplo.";
+        ? "Ningún producto coincide con estos filtros."
+        : "Pronto vas a ver productos aquí.";
       document.getElementById("clear-filters").hidden = !categoryHasExamples(family);
       grid.replaceChildren();
       found.forEach(function (item) { grid.append(card(item)); });
@@ -1695,15 +1888,15 @@
     }
 
     function cartButton(item, emphasize) {
-      var buy = element("button", emphasize ? "buy is-emphasis" : "buy", "Añadir al carrito");
+      var buy = element("button", emphasize ? "buy is-emphasis" : "buy", "Agregar al carrito");
       buy.type = "button";
       buy.addEventListener("click", function () { addToCart(item, 1, buy); });
       return buy;
     }
 
     function askLink(item) {
-      var link = element("a", "ask", "Si lo necesitas, escríbenos");
-      link.href = WHATSAPP_URL + "?text=" + encodeURIComponent("Hola, busco " + item.name + " y aparece sin stock.");
+      var link = element("a", "ask", "Consúltalo por WhatsApp");
+      link.href = WHATSAPP_URL + "?text=" + encodeURIComponent("Hola, me interesa " + item.name + " y está agotado.");
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       return link;
@@ -1740,8 +1933,14 @@
       return list;
     }
 
+    function stockText(item) {
+      if (item.stock <= 0) return "Agotado";
+      if (item.stock === 1) return "1 disponible";
+      return item.stock + " disponibles";
+    }
+
     function stockLine(item) {
-      var line = element("p", "stock", item.stock > 0 ? item.stock + " disponibles" : "Sin stock");
+      var line = element("p", "stock", stockText(item));
       if (item.stock <= 0) line.classList.add("is-out");
       return line;
     }
@@ -1774,7 +1973,7 @@
       var figure = element("div", "product-shot");
       figure.append(productPhoto(item, item.name));
       var copy = element("div", "product-copy");
-      copy.append(element("p", "brand", item.brand), element("h2", "", item.name), element("p", "price", money(item.price)), stockLine(item), specList(item), element("p", "summary", item.summary), element("p", "note", "El precio y las unidades se confirman al pedir. Los datos de esta ficha son de ejemplo."));
+      copy.append(element("p", "brand", item.brand), element("h2", "", item.name), element("p", "price", money(item.price)), stockLine(item), specList(item), element("p", "summary", item.summary), element("p", "note", "El precio y la disponibilidad se confirman al pedir."));
       var purchase = element("div", "purchase");
       if (item.stock > 0) purchase.append(quantityControl(item), buyButton(item));
       else purchase.append(askLink(item));
@@ -1788,7 +1987,7 @@
       var wrap = element("div", "quantity");
       var less = element("button", "", "−");
       less.type = "button";
-      less.setAttribute("aria-label", "Bajar cantidad");
+      less.setAttribute("aria-label", "Disminuir cantidad");
       var field = document.createElement("input");
       field.type = "number";
       field.min = "1";
@@ -1797,7 +1996,7 @@
       field.setAttribute("aria-label", "Cantidad");
       var more = element("button", "", "+");
       more.type = "button";
-      more.setAttribute("aria-label", "Subir cantidad");
+      more.setAttribute("aria-label", "Aumentar cantidad");
       less.addEventListener("click", function () { setQuantity(item, selection.quantity - 1, field); });
       more.addEventListener("click", function () { setQuantity(item, selection.quantity + 1, field); });
       field.addEventListener("change", function () { setQuantity(item, Number(field.value), field); });
@@ -1812,7 +2011,7 @@
     }
 
     function buyButton(item) {
-      var button = element("button", "primary", "Añadir al carrito");
+      var button = element("button", "primary", "Agregar al carrito");
       button.type = "button";
       button.addEventListener("click", function () { addToCart(item, selection.quantity, button); });
       return button;
@@ -1864,9 +2063,39 @@
       render();
     }
 
-    function setServices(open) {
+    function menuIsMobile() {
+      return window.matchMedia("(max-width: 60rem)").matches;
+    }
+
+    function setMenu(open) {
+      var catalog = document.querySelector(".catalog");
+      var toggle = document.querySelector(".catalog-toggle");
+      var panel = document.getElementById("menu-panel");
+      var shade = document.getElementById("menu-backdrop");
+      if (open && !menuIsMobile()) return;
+      if (open) setServices(false, false);
+      catalog.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.inert = menuIsMobile() && !open;
+      if (open) {
+        shade.hidden = false;
+        window.requestAnimationFrame(function () {
+          shade.classList.add("is-open");
+          document.getElementById("close-menu").focus();
+        });
+        return;
+      }
+      shade.classList.remove("is-open");
+      window.setTimeout(function () {
+        if (catalog.classList.contains("is-open")) return;
+        shade.hidden = true;
+      }, 320);
+    }
+
+    function setServices(open, restoreFocus) {
       openServices.setAttribute("aria-expanded", open ? "true" : "false");
       if (open) {
+        setMenu(false);
         services.hidden = false;
         backdrop.hidden = false;
         window.requestAnimationFrame(function () {
@@ -1882,8 +2111,53 @@
         if (services.classList.contains("is-open")) return;
         services.hidden = true;
         backdrop.hidden = true;
-        openServices.focus();
+        if (restoreFocus !== false) openServices.focus();
       }, 320);
+    }
+
+    function clearContactErrors(form) {
+      form.querySelectorAll(".field-error").forEach(function (node) {
+        node.hidden = true;
+        node.textContent = "";
+      });
+    }
+
+    function showContactError(field, text) {
+      var error = document.getElementById(field.id + "-error");
+      error.hidden = false;
+      error.textContent = text;
+    }
+
+    function contactProblem(form) {
+      var name = form.querySelector("#contact-name");
+      var email = form.querySelector("#contact-email");
+      var message = form.querySelector("#contact-message");
+      if (!name.value.trim()) return { field: name, text: "Escribe tu nombre, por favor." };
+      if (!email.value.trim() || !email.checkValidity()) return { field: email, text: "Escribe un correo válido, por favor." };
+      if (!message.value.trim()) return { field: message, text: "Escribe un mensaje, por favor." };
+      return null;
+    }
+
+    function bindContact() {
+      var form = document.getElementById("contact-form");
+      var done = document.getElementById("contact-done");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        done.hidden = true;
+        clearContactErrors(form);
+        var problem = contactProblem(form);
+        if (problem) {
+          showContactError(problem.field, problem.text);
+          problem.field.focus();
+          return;
+        }
+        form.reset();
+        done.hidden = false;
+      });
+    }
+
+    function focusMenuToggle() {
+      document.querySelector(".catalog-toggle").focus();
     }
 
     document.getElementById("sort").addEventListener("change", function (event) {
@@ -1911,16 +2185,31 @@
     document.getElementById("filter-toggle").addEventListener("click", function () {
       document.getElementById("filters").classList.toggle("is-open");
     });
-    document.querySelector(".catalog-toggle").addEventListener("click", function (event) {
-      var catalog = document.querySelector(".catalog");
-      var open = catalog.classList.toggle("is-open");
-      event.currentTarget.setAttribute("aria-expanded", open ? "true" : "false");
+    document.querySelector(".catalog-toggle").addEventListener("click", function () {
+      setMenu(!document.querySelector(".catalog").classList.contains("is-open"));
     });
+    document.getElementById("close-menu").addEventListener("click", function () {
+      setMenu(false);
+      focusMenuToggle();
+    });
+    document.getElementById("menu-backdrop").addEventListener("click", function () {
+      setMenu(false);
+      focusMenuToggle();
+    });
+    document.querySelector(".menu-contact").addEventListener("click", function () { setMenu(false); });
+    window.matchMedia("(max-width: 60rem)").addEventListener("change", function () { setMenu(false); });
+    document.getElementById("menu-panel").inert = menuIsMobile();
     openServices.addEventListener("click", function () { setServices(true); });
     document.getElementById("close-services").addEventListener("click", function () { setServices(false); });
     backdrop.addEventListener("click", function () { setServices(false); });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") setServices(false);
+      if (event.key !== "Escape") return;
+      if (document.querySelector(".catalog").classList.contains("is-open")) {
+        setMenu(false);
+        focusMenuToggle();
+        return;
+      }
+      setServices(false);
     });
 
     function buildBestsellers() {
@@ -1978,7 +2267,7 @@
       pause.addEventListener("click", function () {
         held = !held;
         pause.setAttribute("aria-pressed", held ? "true" : "false");
-        pause.textContent = held ? "Seguir" : "Pausa";
+        pause.textContent = held ? "Reanudar" : "Pausa";
         if (held) stopSlides();
         else startSlides();
       });
@@ -2025,6 +2314,7 @@
 
     buildMenu();
     buildBrandFilters();
+    bindContact();
     bindPrice();
     buildBestsellers();
     bindCarousel();
