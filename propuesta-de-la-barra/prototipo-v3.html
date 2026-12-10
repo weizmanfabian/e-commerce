@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tienda RTI</title>
+  <!-- Referencia de la tienda después de los ajustes en el ambiente de pruebas. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -99,23 +100,32 @@
       padding: var(--space-4) var(--space-6);
     }
 
-    .lockup { display: flex; align-items: center; }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: max-content;
+      max-width: 16.5rem;
+    }
+
+    .lockup { display: flex; align-items: center; justify-content: center; }
 
     .home-link {
       border: 0;
       padding: 0;
       background: transparent;
-      text-align: left;
+      text-align: center;
       cursor: pointer;
     }
 
-    .logo { display: block; height: 5.25rem; width: auto; }
+    .logo { display: block; height: 4.75rem; width: auto; }
 
     .legal {
       margin: 0.2rem 0 0;
       color: var(--navy);
       font-size: 0.625rem;
-      letter-spacing: 0.04em;
+      line-height: 1.3;
+      text-align: center;
     }
 
     .search {
@@ -239,6 +249,8 @@
       font-weight: 600;
       cursor: pointer;
     }
+
+    .catalog-search { display: none; }
 
     .menu-bars {
       display: inline-flex;
@@ -511,7 +523,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-4);
     }
 
@@ -535,19 +547,21 @@
     .shot {
       display: grid;
       place-items: center;
-      aspect-ratio: 4 / 3;
+      width: 100%;
+      aspect-ratio: 1;
+      border: 0;
+      padding: 0.75rem;
       background: var(--paper);
       color: var(--navy);
       overflow: hidden;
+      cursor: pointer;
     }
 
-    .shot img, .product-shot img, .door img {
+    .shot img, .product-shot img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-      outline: 1px solid rgba(0, 0, 0, 0.1);
-      outline-offset: -1px;
     }
 
     .card-body, .product-copy { display: grid; gap: var(--space-2); padding: var(--space-4); }
@@ -576,7 +590,55 @@
       cursor: pointer;
     }
 
-    .price { margin: 0; font-size: 1.125rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .price { margin: 0; color: #e11c24; font-size: 1.125rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+    .card-buy, .card-ask {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      width: 2.75rem;
+      height: 2.75rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0.5rem;
+      color: var(--white);
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .card-buy { background: #e11c24; }
+
+    .card-buy:hover { background: #b8161e; }
+
+    .card-ask { background: var(--whatsapp); }
+
+    .card-ask:hover { background: var(--whatsapp-dark); color: var(--white); }
+
+    .card-detail-toggle {
+      justify-self: start;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+      cursor: pointer;
+    }
+
+    .card-detail[hidden] { display: none; }
 
     .specs {
       display: grid;
@@ -620,13 +682,14 @@
       min-height: 2.75rem;
       border: 0;
       border-radius: 0.5rem;
-      background: var(--navy);
+      background: #e11c24;
       color: var(--white);
       font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
     }
 
-    .buy:hover, .primary:hover { background: var(--red); }
+    .buy:hover, .primary:hover { background: #b8161e; }
 
     .buy:disabled, .primary:disabled {
       background: var(--line);
@@ -638,7 +701,7 @@
 
     .buy.is-emphasis:hover { background: var(--navy); }
 
-    .card .buy, .card .ask { margin: 0 var(--space-4) var(--space-4); }
+    .primary { padding: 0 1.5rem; }
 
     .ask {
       display: inline-flex;
@@ -757,8 +820,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 2.5rem;
-      min-height: 7.5rem;
+      width: 2.75rem;
+      min-height: 8.75rem;
+      padding: 0.85rem 0;
       border: 0;
       border-radius: 0.5rem 0 0 0.5rem;
       background: var(--white);
@@ -766,7 +830,6 @@
       font-family: Montserrat, Poppins, sans-serif;
       font-size: 0.75rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
       text-decoration: none;
       writing-mode: vertical-rl;
       transform: rotate(180deg);
@@ -900,8 +963,9 @@
 
     .hero {
       position: relative;
-      height: 16rem;
-      background: var(--navy);
+      height: 22rem;
+      background: #f3f0ea;
+      overflow: hidden;
     }
 
     .slides, .slide { position: absolute; inset: 0; }
@@ -916,7 +980,52 @@
 
     .slide:not(.is-active) .slide-copy { visibility: hidden; }
 
-    .slide img { width: 100%; height: 100%; object-fit: cover; }
+    .slide-link {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .base {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4.25rem;
+      background: #9aa3ab;
+    }
+
+    .cast {
+      position: absolute;
+      top: 0.35rem;
+      right: 4.25rem;
+      bottom: 1rem;
+      left: calc(4.75rem + 22rem + 1rem);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .cast img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+    }
 
     .slide-copy {
       position: absolute;
@@ -949,6 +1058,8 @@
     }
 
     .on-photo, .on-navy {
+      display: inline-flex;
+      align-items: center;
       margin-top: var(--space-3);
       padding: 0 var(--space-5);
       background: var(--white);
@@ -967,8 +1078,8 @@
       height: 2.75rem;
       border: 0;
       border-radius: 999px;
-      background: var(--white);
-      color: var(--navy);
+      background: var(--navy);
+      color: var(--white);
       font-size: 1.5rem;
       line-height: 1;
       cursor: pointer;
@@ -981,8 +1092,8 @@
 
     .hero-bar {
       position: absolute;
-      right: var(--space-6);
-      bottom: var(--space-6);
+      top: 1rem;
+      left: 4.75rem;
       z-index: 2;
       display: flex;
       align-items: center;
@@ -995,8 +1106,8 @@
       padding: 0 var(--space-3);
       border: 0;
       border-radius: 999px;
-      background: var(--white);
-      color: var(--navy);
+      background: var(--navy);
+      color: var(--white);
       cursor: pointer;
     }
 
@@ -1008,11 +1119,11 @@
       height: 0.35rem;
       border: 0;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(28, 26, 82, 0.28);
       cursor: pointer;
     }
 
-    .dot[aria-current="true"] { background: var(--white); }
+    .dot[aria-current="true"] { background: var(--navy); }
 
     .band { padding: var(--space-6); }
 
@@ -1031,16 +1142,26 @@
     .door {
       display: flex;
       flex-direction: column;
+      width: 100%;
+      margin: 0;
+      padding: 0;
       overflow: hidden;
+      border: 1px solid var(--line);
       border-radius: 0.75rem;
-      background: var(--navy);
+      background: var(--white);
       color: var(--white);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
     }
 
     .door img {
+      box-sizing: border-box;
       width: 100%;
       height: 14rem;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 1rem;
+      background: var(--white);
       transform: scale(1);
       transition: transform 300ms var(--ease);
     }
@@ -1053,9 +1174,17 @@
       justify-content: space-between;
       gap: var(--space-3);
       padding: var(--space-4);
+      background: var(--navy);
     }
 
-    .door-copy h3 { margin: 0; font-size: 1rem; }
+    .door-copy h3 {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
+      color: var(--white);
+      font-size: 1.125rem;
+      line-height: 1.25;
+    }
 
     .service-band {
       display: grid;
@@ -1110,18 +1239,40 @@
       .promo { padding-inline: var(--space-4); }
       .top {
         grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas: "lockup actions" "search search";
+        grid-template-areas: "lockup actions";
       }
       .top > :first-child { grid-area: lockup; }
-      .search { grid-area: search; }
       .top-actions { grid-area: actions; }
       .layout, .product { grid-template-columns: 1fr; }
       .filters { display: none; position: static; }
       .filters.is-open { display: grid; }
       .filter-toggle { display: inline-flex; align-items: center; padding: 0 var(--space-4); }
-      .logo { height: 4rem; }
-      .catalog { display: flex; align-items: center; }
-      .catalog-toggle { display: inline-flex; margin: 0.35rem var(--space-4); padding: 0 var(--space-2); }
+      .catalog {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .catalog-toggle {
+        display: inline-flex;
+        flex: none;
+        margin: 0.35rem 0.5rem 0.35rem var(--space-4);
+        padding: 0 var(--space-2);
+      }
+      .catalog-search {
+        display: block;
+        flex: 1 1 0;
+        width: 0;
+        min-width: 0;
+        margin: 0.35rem 0.75rem 0.35rem 0;
+      }
+      .catalog.is-open .catalog-search { visibility: hidden; }
+      .catalog-search .search {
+        min-width: 0;
+        background: var(--white);
+        color: var(--navy);
+      }
+      .catalog-search .search input { min-width: 0; }
       .menu-panel {
         display: flex;
         flex-direction: column;
@@ -1183,1149 +1334,1244 @@
       .item.is-open > .submenu { display: block; }
       .contact { grid-template-columns: 1fr; padding: var(--space-4); }
       .stage { --stage-x: var(--space-4); --stage-y: var(--space-4); padding: var(--space-4); }
-      .hero { height: 14rem; }
-      .hero-arrow { top: 40%; }
-      .slide-copy { left: 4.25rem; right: 4.25rem; bottom: var(--space-3); max-width: none; padding: var(--space-3); }
+      .hero { height: 26rem; }
+      .scene { bottom: auto; height: 15rem; }
+      .base { height: 3rem; }
+      .cast { top: 0.25rem; right: 3.75rem; bottom: 0.65rem; left: 3.75rem; }
+      .hero-arrow { top: 7.5rem; }
+      .slide-copy {
+        top: 15.25rem;
+        right: 1rem;
+        bottom: auto;
+        left: 1rem;
+        max-width: none;
+        padding: 0.75rem;
+      }
       .slide-copy p:not(.kicker) { display: none; }
       .slide-copy h2 { margin: 0.25rem 0; font-size: 1.15rem; }
-      .on-photo { margin-top: var(--space-2); min-height: 2.25rem; }
-      .hero-bar { top: var(--space-3); right: var(--space-3); bottom: auto; }
+      .on-photo { margin-top: 0.5rem; min-height: 2.25rem; }
+      .hero-bar { top: 0.75rem; right: 0.75rem; bottom: auto; left: auto; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .doors, .best-grid { grid-template-columns: 1fr 1fr; }
       .service-band { grid-template-columns: 1fr; margin-inline: var(--space-4); }
       .close-home, .band { padding-inline: var(--space-4); }
     }
 
     @media (max-width: 40rem) {
-      .doors, .best-grid { grid-template-columns: 1fr; }
+      .doors, .best-grid, .grid { grid-template-columns: 1fr; }
+      .hero { height: auto; }
+      .slides { position: relative; inset: auto; }
+      .slide.is-active { position: relative; inset: auto; }
+      .slide.is-active .scene { position: relative; inset: auto; height: 12rem; }
+      .base { height: 2.15rem; }
+      .slide.is-active .cast { top: 0.15rem; right: 3.25rem; bottom: 0.4rem; left: 3.25rem; }
+      .slide.is-active .slide-copy {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        margin: 0.75rem 1rem 1rem;
+      }
+      .slide-copy h2 { font-size: 1.25rem; line-height: 1.25; }
+      .hero-arrow { top: 6rem; }
     }
 
     @media (max-width: 36rem) {
-      .top { grid-template-areas: "lockup lockup" "actions actions" "search search"; }
-      .logo { height: 4.5rem; }
-      .top-actions { justify-content: flex-start; }
+      .top-actions { justify-content: flex-end; }
+    }
+
+    @media (max-width: 921px) {
+      .legal, .contact-link { display: none; }
+      .logo { width: auto; max-width: 7.5rem; height: auto; max-height: 3.25rem; }
+      .promo-link, .phones { display: none; }
+      .promo { justify-content: center; }
+      .promo-side { width: 100%; margin-left: 0; justify-content: center; }
     }
 
     @media (max-width: 60rem) {
-      body { padding-bottom: 4.5rem; }
       .rail {
-        top: auto;
-        right: max(var(--space-3), env(safe-area-inset-right));
-        bottom: max(var(--space-3), env(safe-area-inset-bottom));
-        grid-auto-flow: column;
-        padding: 0.35rem;
-        border-radius: 999px;
-        background: var(--white);
-        box-shadow: 0 8px 24px rgba(28, 26, 82, 0.28);
+        top: 11rem;
+        gap: 0.35rem;
+        padding: 0.25rem 0 0.25rem 0.25rem;
       }
       .rail-button, .rail-link {
-        width: auto;
-        min-height: 2.75rem;
-        padding: 0 var(--space-4);
-        border-radius: 999px;
-        box-shadow: none;
-        writing-mode: horizontal-tb;
-        transform: none;
+        width: 2rem;
+        min-height: 5rem;
+        padding: 0.45rem 0;
+        font-size: 0.6875rem;
       }
-      .rail-button {
-        background: var(--white);
-        color: var(--navy);
-        box-shadow: inset 0 0 0 1.5px var(--navy);
-      }
-      .rail-button:hover { background: var(--paper); }
-      .rail-link { background: var(--whatsapp); color: var(--white); }
     }
   </style>
 </head>
 <body>
-  <div class="frame">
-    <div class="store">
-      <div class="promo">
-        <a class="promo-link" href="https://wa.me/573132688245" target="_blank" rel="noopener noreferrer">¿No lo ves disponible? Te lo cotizamos por WhatsApp.</a>
-        <div class="promo-side">
-          <p class="phones">Ventas 313 268 8245 · 316 605 0548</p>
-          <div class="socials">
-            <a class="social" href="https://www.facebook.com/rtisas/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
-            <a class="social" href="https://www.instagram.com/rtisas.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
-            <a class="social" href="https://www.linkedin.com/company/recursos-en-tecnolog%C3%ADa-de-informaci%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
-            <a class="social whatsapp-icon" href="https://wa.me/573132688245" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">wa</a>
-          </div>
-          <span class="account">Mi cuenta</span>
+<div class="frame">
+  <div class="store">
+    <div class="promo">
+      <a class="promo-link" href="https://wa.me/573132688245" target="_blank" rel="noopener noreferrer">¿No lo ves disponible? Te lo cotizamos por WhatsApp.</a>
+      <div class="promo-side">
+        <p class="phones">Ventas 313 268 8245 · 316 605 0548</p>
+        <div class="socials">
+          <a class="social" href="https://www.facebook.com/rtisas/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+          <a class="social" href="https://www.instagram.com/rtisas.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+          <a class="social" href="https://www.linkedin.com/company/recursos-en-tecnolog%C3%ADa-de-informaci%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+          <a class="social whatsapp-icon" href="https://wa.me/573132688245" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">wa</a>
         </div>
+        <span class="account">Mi cuenta</span>
       </div>
-      <div class="top">
-        <div>
-          <h1 class="visually-hidden">Tienda RTI</h1>
-          <button class="lockup home-link" type="button" id="home-button" aria-label="Inicio">
-            <img class="logo" src="imagenes/logo-rti-2023.gif" alt="" width="150" height="74">
-          </button>
-          <p class="legal">RECURSOS EN TECNOLOGÍA DE INFORMACIÓN S.A.S.</p>
-        </div>
-        <form class="search" role="search">
-          <label class="visually-hidden" for="query">Buscar</label>
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
-          <input id="query" type="search" placeholder="Busca por producto o marca">
-        </form>
-        <div class="top-actions">
-          <a class="contact-link" href="#contacto">Contacto</a>
-          <button type="button" class="cart-button" id="cart-button" aria-label="Carrito, 0 productos">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 8h-12z"/><path d="M6 7L5 4H2"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
-            <span>Carrito</span>
-            <span class="cart-count" id="cart-count" hidden>0</span>
-          </button>
-        </div>
-      </div>
-
-      <nav class="catalog" aria-label="Catálogo">
-        <button class="catalog-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
-          <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-          Menú
+    </div>
+    <div class="top">
+      <div class="brand">
+        <h1 class="visually-hidden">Tienda RTI</h1>
+        <button class="lockup home-link" type="button" id="home-button" aria-label="Inicio">
+          <img class="logo" src="imagenes/logo-rti-2023.gif" alt="" width="150" height="74">
         </button>
-        <div class="menu-panel" id="menu-panel">
-          <div class="menu-panel-head">
-            <p>Menú</p>
-            <button class="close-panel" type="button" id="close-menu" aria-label="Cerrar menú">×</button>
-          </div>
-          <ul class="menu-row" id="catalogo"></ul>
-          <a class="menu-contact" href="#contacto">Contacto</a>
-        </div>
-      </nav>
-      <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+        <p class="legal">RECURSOS EN TECNOLOGÍA DE INFORMACIÓN S.A.S.</p>
+      </div>
+      <form class="search" role="search">
+        <label class="visually-hidden" for="query">Buscar</label>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+        <input id="query" type="search" placeholder="Busca por producto o marca">
+      </form>
+      <div class="top-actions">
+        <a class="contact-link" href="#contacto">Contacto</a>
+        <button type="button" class="cart-button" id="cart-button" aria-label="Carrito, 0 productos">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 8h-12z"/><path d="M6 7L5 4H2"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+          <span>Carrito</span>
+          <span class="cart-count" id="cart-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
 
-      <div class="stage">
-        <div class="home" id="home">
-          <section class="hero" id="hero" aria-roledescription="carrusel" aria-label="Destacados">
-            <div class="slides">
-              <article class="slide is-active">
-                <img src="imagenes/v3/hero-catalogo.jpg" alt="Dos portátiles sobre un escritorio de oficina" fetchpriority="high" decoding="async">
+    <nav class="catalog" aria-label="Catálogo">
+      <button class="catalog-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+        <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        Menú
+      </button>
+      <div class="catalog-search" id="catalog-search"></div>
+      <div class="menu-panel" id="menu-panel">
+        <div class="menu-panel-head">
+          <p>Menú</p>
+          <button class="close-panel" type="button" id="close-menu" aria-label="Cerrar menú">×</button>
+        </div>
+        <ul class="menu-row" id="catalogo"></ul>
+        <a class="menu-contact" href="#contacto">Contacto</a>
+      </div>
+    </nav>
+    <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+
+    <div class="stage">
+      <div class="home" id="home">
+        <section class="hero" id="hero" aria-roledescription="carrusel" aria-label="Destacados">
+          <div class="slides">
+            <article class="slide is-active">
+              <button class="slide-link" type="button" data-family="computo" data-group="" aria-label="Ver productos">
+                <div class="scene">
+                  <span class="base"></span>
+                  <div class="cast">
+                    <img src="../mu-plugins/rti-home-assets/hero-catalogo.png" alt="" fetchpriority="high" decoding="async">
+                  </div>
+                </div>
                 <div class="slide-copy">
-                  <p class="kicker">Catálogo</p>
+                  <p class="kicker">Productos</p>
                   <h2>Equipos para tu empresa</h2>
                   <p>Portátiles, impresoras, redes y punto de venta, en un solo lugar.</p>
-                  <button class="on-photo" type="button" data-family="computo" data-group="">Ver el catálogo</button>
+                  <span class="on-photo">Ver productos</span>
                 </div>
-              </article>
-              <article class="slide" aria-hidden="true">
-                <img src="imagenes/v3/hero-impresoras.jpg" alt="Impresora de oficina sobre un escritorio" loading="lazy" decoding="async">
+              </button>
+            </article>
+            <article class="slide" aria-hidden="true">
+              <button class="slide-link" type="button" data-family="impresion" data-group="impresoras" aria-label="Ver impresoras">
+                <div class="scene">
+                  <span class="base"></span>
+                  <div class="cast">
+                    <img src="../mu-plugins/rti-home-assets/hero-impresoras.png" alt="" loading="lazy" decoding="async">
+                  </div>
+                </div>
                 <div class="slide-copy">
                   <p class="kicker">Impresión</p>
                   <h2>Impresoras y suministros</h2>
                   <p>Tinta, tóner y equipos listos para el puesto de trabajo.</p>
-                  <button class="on-photo" type="button" data-family="impresion" data-group="impresoras">Ver impresoras</button>
+                  <span class="on-photo">Ver impresoras</span>
                 </div>
-              </article>
-              <article class="slide" aria-hidden="true">
-                <img src="imagenes/v3/hero-pos.jpg" alt="Terminal de punto de venta en un mostrador" loading="lazy" decoding="async">
+              </button>
+            </article>
+            <article class="slide" aria-hidden="true">
+              <button class="slide-link" type="button" data-family="pos" data-group="" aria-label="Ver punto de venta">
+                <div class="scene">
+                  <span class="base"></span>
+                  <div class="cast">
+                    <img src="../mu-plugins/rti-home-assets/hero-pos.png" alt="" loading="lazy" decoding="async">
+                  </div>
+                </div>
                 <div class="slide-copy">
-                  <p class="kicker">Caja</p>
+                  <p class="kicker">POS</p>
                   <h2>Punto de venta</h2>
                   <p>Terminales y lectores para tu caja.</p>
-                  <button class="on-photo" type="button" data-family="pos" data-group="">Ver punto de venta</button>
+                  <span class="on-photo">Ver punto de venta</span>
                 </div>
-              </article>
-            </div>
-            <button class="hero-arrow prev" type="button" aria-label="Destacado anterior">‹</button>
-            <button class="hero-arrow next" type="button" aria-label="Destacado siguiente">›</button>
-            <div class="hero-bar">
-              <button id="pause-slides" type="button" aria-pressed="false">Pausa</button>
-              <div class="dots" role="group" aria-label="Destacados">
-                <button class="dot" type="button" aria-label="Destacado 1" aria-current="true"></button>
-                <button class="dot" type="button" aria-label="Destacado 2"></button>
-                <button class="dot" type="button" aria-label="Destacado 3"></button>
-              </div>
-            </div>
-          </section>
-
-          <section class="band" aria-labelledby="doors-title">
-            <h2 id="doors-title" class="visually-hidden">Entradas del catálogo</h2>
-            <div class="doors">
-              <article class="door">
-                <img src="imagenes/v3/puerta-portatiles.jpg" alt="" loading="lazy" decoding="async">
-                <div class="door-copy">
-                  <h3>Portátiles</h3>
-                  <button class="on-navy" type="button" data-family="computo" data-group="portatiles" aria-label="Ver Portátiles">Ver más</button>
-                </div>
-              </article>
-              <article class="door">
-                <img src="imagenes/v3/productos/6601201.jpg" alt="" loading="lazy" decoding="async">
-                <div class="door-copy">
-                  <h3>Monitores</h3>
-                  <button class="on-navy" type="button" data-family="monitores" data-group="" aria-label="Ver Monitores">Ver más</button>
-                </div>
-              </article>
-              <article class="door">
-                <img src="imagenes/v3/puerta-impresoras.jpg" alt="" loading="lazy" decoding="async">
-                <div class="door-copy">
-                  <h3>Impresoras</h3>
-                  <button class="on-navy" type="button" data-family="impresion" data-group="impresoras" aria-label="Ver Impresoras">Ver más</button>
-                </div>
-              </article>
-              <article class="door">
-                <img src="imagenes/v3/puerta-pos.jpg" alt="" loading="lazy" decoding="async">
-                <div class="door-copy">
-                  <h3>Punto de venta</h3>
-                  <button class="on-navy" type="button" data-family="pos" data-group="" aria-label="Ver Punto de venta">Ver más</button>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <section class="band reveal" aria-labelledby="best-title">
-            <div class="band-head">
-              <h2 id="best-title">Los más pedidos</h2>
-              <p>Lo que más consultan las empresas. El precio se confirma al pedir.</p>
-            </div>
-            <div class="grid best-grid" id="best-grid"></div>
-            <p class="added" id="home-added" aria-live="polite"></p>
-          </section>
-
-          <section class="service-band reveal" aria-labelledby="services-home-title">
-            <div>
-              <h2 id="services-home-title">Servicios para tu empresa</h2>
-              <p>Personas y software a la medida. Los cotizamos contigo.</p>
-            </div>
-            <div class="service-actions">
-              <a class="quiet" href="talento-ti.html?desde=v3">Ver Talento TI</a>
-              <a class="quiet" href="fabrica-de-software.html?desde=v3">Ver Fábrica de software</a>
-            </div>
-          </section>
-          <p class="close-home">
-            <button class="buy is-emphasis close-catalog" type="button" data-family="computo" data-group="">Ver el catálogo</button>
-          </p>
-        </div>
-
-        <section class="view" id="listing" hidden>
-          <div class="listing-head">
-            <div>
-              <p class="crumb" id="listing-crumb"></p>
-              <h2 id="listing-title">Computadores</h2>
-              <p class="count" id="listing-count"></p>
-            </div>
-            <div class="tools">
-              <button class="filter-toggle buy" type="button" id="filter-toggle">Filtrar</button>
-              <label class="visually-hidden" for="sort">Ordenar</label>
-              <select class="sort" id="sort">
-                <option value="featured">Recomendados</option>
-                <option value="price-asc">Menor precio</option>
-                <option value="price-desc">Mayor precio</option>
-                <option value="name">Nombre</option>
-              </select>
-            </div>
+              </button>
+            </article>
           </div>
-          <div class="chips" id="group-chips" hidden></div>
-          <div class="layout">
-            <aside class="filters" id="filters" aria-label="Filtros">
-              <div>
-                <h3>Precio</h3>
-                <div class="price-fields">
-                  <label>Mínimo<input id="price-min" type="number" min="0" step="1000"></label>
-                  <label>Máximo<input id="price-max" type="number" min="0" step="1000"></label>
-                </div>
-                <div class="slider">
-                  <input id="range-min" type="range" aria-label="Precio mínimo">
-                  <input id="range-max" type="range" aria-label="Precio máximo">
-                </div>
-              </div>
-              <div>
-                <h3>Marcas</h3>
-                <ul class="brand-list" id="brand-list"></ul>
-              </div>
-              <label class="available"><input id="only-available" type="checkbox"> Solo disponibles</label>
-            </aside>
-            <div>
-              <div class="empty-state" id="empty" hidden>
-                <p id="empty-copy">Ningún producto coincide con estos filtros.</p>
-                <button class="buy" type="button" id="clear-filters">Quitar filtros</button>
-              </div>
-              <div class="grid" id="grid"></div>
+          <button class="hero-arrow prev" type="button" aria-label="Destacado anterior">‹</button>
+          <button class="hero-arrow next" type="button" aria-label="Destacado siguiente">›</button>
+          <div class="hero-bar">
+            <button id="pause-slides" type="button" aria-pressed="false">Pausa</button>
+            <div class="dots" role="group" aria-label="Destacados">
+              <button class="dot" type="button" aria-label="Destacado 1" aria-current="true"></button>
+              <button class="dot" type="button" aria-label="Destacado 2"></button>
+              <button class="dot" type="button" aria-label="Destacado 3"></button>
             </div>
           </div>
         </section>
 
-        <section class="view" id="detail" hidden>
-          <p class="crumb" id="detail-crumb"></p>
-          <div class="product" id="product"></div>
+        <section class="band" aria-labelledby="doors-title">
+          <h2 id="doors-title" class="visually-hidden">Entradas del catálogo</h2>
+          <div class="doors">
+            <button class="door" type="button" data-family="computo" data-group="portatiles" aria-label="Ver más Portátiles">
+              <img src="imagenes/v3/puerta-portatiles.jpg" alt="" loading="lazy" decoding="async">
+              <div class="door-copy">
+                <h3>Portátiles</h3>
+                <span class="on-navy">Ver más</span>
+              </div>
+            </button>
+            <button class="door" type="button" data-family="monitores" data-group="" aria-label="Ver más Monitores">
+              <img src="imagenes/v3/productos/6601201.jpg" alt="" loading="lazy" decoding="async">
+              <div class="door-copy">
+                <h3>Monitores</h3>
+                <span class="on-navy">Ver más</span>
+              </div>
+            </button>
+            <button class="door" type="button" data-family="impresion" data-group="impresoras" aria-label="Ver más Impresoras">
+              <img src="imagenes/v3/puerta-impresoras.jpg" alt="" loading="lazy" decoding="async">
+              <div class="door-copy">
+                <h3>Impresoras</h3>
+                <span class="on-navy">Ver más</span>
+              </div>
+            </button>
+            <button class="door" type="button" data-family="pos" data-group="" aria-label="Ver más Punto de venta">
+              <img src="imagenes/v3/puerta-pos.jpg" alt="" loading="lazy" decoding="async">
+              <div class="door-copy">
+                <h3>Punto de venta</h3>
+                <span class="on-navy">Ver más</span>
+              </div>
+            </button>
+          </div>
         </section>
+
+        <section class="band reveal" aria-labelledby="best-title">
+          <div class="band-head">
+            <h2 id="best-title">Los más pedidos</h2>
+            <p>Lo que más consultan las empresas. El precio se confirma al pedir.</p>
+          </div>
+          <div class="grid best-grid" id="best-grid"></div>
+          <p class="added" id="home-added" aria-live="polite"></p>
+        </section>
+
+        <section class="service-band reveal" aria-labelledby="services-home-title">
+          <div>
+            <h2 id="services-home-title">Servicios para tu empresa</h2>
+            <p>Personas y software a la medida. Los cotizamos contigo.</p>
+          </div>
+          <div class="service-actions">
+            <a class="quiet" href="talento-ti.html?desde=v3">Ver Talento TI</a>
+            <a class="quiet" href="fabrica-de-software.html?desde=v3">Ver Fábrica de software</a>
+          </div>
+        </section>
+        <p class="close-home">
+          <button class="buy is-emphasis close-catalog" type="button" data-family="computo" data-group="">Ver productos</button>
+        </p>
       </div>
-      <section class="contact" id="contacto" aria-labelledby="contact-title">
-        <div class="contact-copy">
-          <h2 id="contact-title">Contacto</h2>
-          <p>Cuéntanos qué necesitas. Te respondemos a ese correo.</p>
+
+      <section class="view" id="listing" hidden>
+        <div class="listing-head">
+          <div>
+            <p class="crumb" id="listing-crumb"></p>
+            <h2 id="listing-title">Computadores</h2>
+            <p class="count" id="listing-count"></p>
+          </div>
+          <div class="tools">
+            <button class="filter-toggle buy" type="button" id="filter-toggle">Filtrar</button>
+            <label class="visually-hidden" for="sort">Ordenar</label>
+            <select class="sort" id="sort">
+              <option value="featured">Recomendados</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+              <option value="name">Nombre</option>
+            </select>
+          </div>
         </div>
-        <form class="contact-form" id="contact-form" novalidate>
-          <div class="field">
-            <label for="contact-name">Nombre</label>
-            <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="80">
-            <p class="field-error" id="contact-name-error" hidden></p>
+        <div class="chips" id="group-chips" hidden></div>
+        <div class="layout">
+          <aside class="filters" id="filters" aria-label="Filtros">
+            <div>
+              <h3>Precio</h3>
+              <div class="price-fields">
+                <label>Mínimo<input id="price-min" type="number" min="0" step="1000"></label>
+                <label>Máximo<input id="price-max" type="number" min="0" step="1000"></label>
+              </div>
+              <div class="slider">
+                <input id="range-min" type="range" aria-label="Precio mínimo">
+                <input id="range-max" type="range" aria-label="Precio máximo">
+              </div>
+            </div>
+            <div>
+              <h3>Marcas</h3>
+              <ul class="brand-list" id="brand-list"></ul>
+            </div>
+            <label class="available"><input id="only-available" type="checkbox"> Solo disponibles</label>
+          </aside>
+          <div>
+            <div class="empty-state" id="empty" hidden>
+              <p id="empty-copy">Ningún producto coincide con estos filtros.</p>
+              <button class="buy" type="button" id="clear-filters">Quitar filtros</button>
+            </div>
+            <div class="grid" id="grid"></div>
           </div>
-          <div class="field">
-            <label for="contact-email">Correo</label>
-            <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="120">
-            <p class="field-error" id="contact-email-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="contact-message">Mensaje</label>
-            <textarea id="contact-message" name="message" rows="4" required maxlength="500"></textarea>
-            <p class="field-error" id="contact-message-error" hidden></p>
-          </div>
-          <button class="primary" type="submit">Enviar</button>
-          <p class="contact-done" id="contact-done" role="status" hidden>¡Mensaje enviado!</p>
-        </form>
+        </div>
+      </section>
+
+      <section class="view" id="detail" hidden>
+        <p class="crumb" id="detail-crumb"></p>
+        <div class="product" id="product"></div>
       </section>
     </div>
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <h2 id="contact-title">Contacto</h2>
+        <p>Cuéntanos qué necesitas. Te respondemos a ese correo.</p>
+      </div>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="contact-name">Nombre</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          <p class="field-error" id="contact-name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="contact-email">Correo</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="120">
+          <p class="field-error" id="contact-email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="contact-message">Mensaje</label>
+          <textarea id="contact-message" name="message" rows="4" required maxlength="500"></textarea>
+          <p class="field-error" id="contact-message-error" hidden></p>
+        </div>
+        <button class="primary" type="submit">Enviar</button>
+        <p class="contact-done" id="contact-done" role="status" hidden>¡Mensaje enviado!</p>
+      </form>
+    </section>
   </div>
+</div>
 
-  <div class="rail">
-    <button class="rail-button" type="button" id="open-services" aria-expanded="false" aria-controls="services">Servicios</button>
-    <a class="rail-link" href="https://wa.me/573132688245" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  </div>
-  <div class="backdrop" id="backdrop" hidden></div>
-  <aside class="services" id="services" role="dialog" aria-modal="true" aria-labelledby="services-title" hidden>
-    <header>
-      <h2 id="services-title">Servicios</h2>
-      <button class="close-panel" type="button" id="close-services" aria-label="Cerrar servicios">×</button>
-    </header>
-    <article class="service-card">
-      <h3>Talento TI</h3>
-      <p>Proveemos personal especializado TI de acuerdo a sus nesecidades.</p>
-      <a class="service-link" href="talento-ti.html?desde=v3">Ver Talento TI</a>
-    </article>
-    <article class="service-card">
-      <h3>Fábrica de software</h3>
-      <p>Realizamos sus proyectos de acuerdo a sus nesecidades.</p>
-      <a class="service-link" href="fabrica-de-software.html?desde=v3">Ver Fábrica de software</a>
-    </article>
-  </aside>
+<div class="rail">
+  <button class="rail-button" type="button" id="open-services" aria-expanded="false" aria-controls="services">Servicios</button>
+  <a class="rail-link" href="https://wa.me/573132688245" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div>
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="services" id="services" role="dialog" aria-modal="true" aria-labelledby="services-title" hidden>
+  <header>
+    <h2 id="services-title">Servicios</h2>
+    <button class="close-panel" type="button" id="close-services" aria-label="Cerrar servicios">×</button>
+  </header>
+  <article class="service-card">
+    <h3>Talento TI</h3>
+    <p>Proveemos personal especializado TI de acuerdo a sus nesecidades.</p>
+    <a class="service-link" href="talento-ti.html?desde=v3">Ver Talento TI</a>
+  </article>
+  <article class="service-card">
+    <h3>Fábrica de software</h3>
+    <p>Realizamos sus proyectos de acuerdo a sus nesecidades.</p>
+    <a class="service-link" href="fabrica-de-software.html?desde=v3">Ver Fábrica de software</a>
+  </article>
+</aside>
 
-  <script>
-    var families = [
-      { id: "computo", name: "Computadores", groups: [["portatiles", "Portátiles"], ["escritorio", "Computadores de escritorio"], ["tablets", "Tablets"], ["accesorios", "Accesorios"], ["cables", "Cables"]] },
-      { id: "monitores", name: "Monitores", groups: [] },
-      { id: "impresion", name: "Impresoras", groups: [["impresoras", "Impresoras"], ["suministros", "Suministros"], ["escaneres", "Cámaras y escáneres"]] },
-      { id: "pos", name: "Punto de venta", groups: [["terminales", "Terminales"], ["lectores", "Lectores"]] },
-      { id: "celulares", name: "Celulares", groups: [] },
-      { id: "redes", name: "Redes", groups: [["switches", "Switches"], ["inalambricas", "Inalámbricas"], ["poder", "Racks y poder"]] },
-      { id: "servidores", name: "Servidores", groups: [["servidores", "Servidores"], ["almacenamiento", "Almacenamiento"], ["componentes", "Componentes"]] },
-      { id: "pantallas", name: "Televisores", groups: [["televisores", "Televisores"], ["audio", "Audio y video"]] }
-    ];
+<script>
+  var families = [
+    { id: "computo", name: "Computadores", groups: [["portatiles", "Portátiles"], ["escritorio", "Computadores de escritorio"], ["tablets", "Tablets"], ["accesorios", "Accesorios"], ["cables", "Cables"]] },
+    { id: "monitores", name: "Monitores", groups: [] },
+    { id: "impresion", name: "Impresoras", groups: [["impresoras", "Impresoras"], ["suministros", "Suministros"], ["escaneres", "Cámaras y escáneres"]] },
+    { id: "pos", name: "Punto de venta", groups: [["terminales", "Terminales"], ["lectores", "Lectores"]] },
+    { id: "celulares", name: "Celulares", groups: [] },
+    { id: "redes", name: "Redes", groups: [["switches", "Switches"], ["inalambricas", "Inalámbricas"], ["poder", "Racks y poder"]] },
+    { id: "servidores", name: "Servidores", groups: [["servidores", "Servidores"], ["almacenamiento", "Almacenamiento"], ["componentes", "Componentes"]] },
+    { id: "pantallas", name: "Televisores", groups: [["televisores", "Televisores"], ["audio", "Audio y video"]] }
+  ];
 
-    var brands = ["Apple", "Samsung", "Dell", "HP", "Lenovo", "Epson", "APC", "Zebra", "Brother", "Cisco", "Honeywell"];
+  var brands = ["Apple", "Samsung", "Dell", "HP", "Lenovo", "Epson", "APC", "Zebra", "Brother", "Cisco", "Honeywell"];
 
-    var products = [
-      product("6601001", "ThinkPad E14", "Lenovo", "computo", "portatiles", 3200000, 8, "Portátil de trabajo, 14 pulgadas.", [["Pantalla", "14\""], ["RAM", "16 GB"], ["Disco", "512 GB"], ["Procesador", "Core i5"]]),
-      product("6601002", "ProBook 450", "HP", "computo", "portatiles", 2890000, 5, "Portátil para el puesto de la empresa.", [["Pantalla", "15.6\""], ["RAM", "16 GB"], ["Disco", "512 GB"], ["Procesador", "Core i5"]]),
-      product("6601003", "Latitude 3540", "Dell", "computo", "portatiles", 3100000, 3, "Portátil con teclado en español.", [["Pantalla", "15.6\""], ["RAM", "8 GB"], ["Disco", "256 GB"], ["Teclado", "Español"]]),
-      product("6601101", "ProDesk 400", "HP", "computo", "escritorio", 2100000, 4, "Torre para dejar en el escritorio.", [["Tipo", "Torre"], ["RAM", "16 GB"], ["Disco", "512 GB"], ["Sistema", "Windows"]]),
-      product("6601102", "ThinkCentre M70", "Lenovo", "computo", "escritorio", 2400000, 2, "Equipo de escritorio compacto.", [["Tipo", "Mini"], ["RAM", "16 GB"], ["Disco", "512 GB"], ["Sistema", "Windows"]]),
-      product("6601201", "Monitor 24 pulgadas", "Dell", "monitores", "", 890000, 14, "Monitor de oficina, para el día a día.", [["Tamaño", "24\""], ["Panel", "IPS"], ["Resolución", "Full HD"], ["Uso", "Oficina"]]),
-      product("6601202", "Monitor 27 pulgadas", "Samsung", "monitores", "", 1100000, 6, "Pantalla para el puesto de trabajo.", [["Tamaño", "27\""], ["Panel", "IPS"], ["Resolución", "QHD"], ["Uso", "Oficina"]]),
-      product("6601203", "Pantalla comercial 55 pulgadas", "Samsung", "monitores", "", 3100000, 0, "Pantalla para sala o vidriera.", [["Tamaño", "55\""], ["Uso", "Comercial"], ["Resolución", "4K"]]),
-      product("6601301", "Mouse inalámbrico", "HP", "computo", "accesorios", 89000, 20, "Accesorio de escritorio.", [["Conexión", "Inalámbrica"], ["Sensor", "Óptico"], ["Uso", "Escritorio"]]),
-      product("6601303", "Combo teclado y mouse", "Dell", "computo", "accesorios", 75000, 24, "Teclado y mouse para el puesto.", [["Conexión", "Inalámbrica"], ["Incluye", "Teclado y mouse"], ["Uso", "Escritorio"]]),
-      product("6601302", "Base de conexión", "Lenovo", "computo", "accesorios", 420000, 0, "Base para conectar el portátil al puesto.", [["Puertos", "USB-C"], ["Video", "HDMI"], ["Red", "Ethernet"], ["Uso", "Portátil"]]),
-      product("6601401", "Cable HDMI 2 m", "HP", "computo", "cables", 45000, 30, "Cable de video para el monitor o el televisor.", [["Largo", "2 m"], ["Conector", "HDMI"], ["Uso", "Video"]]),
-      product("6602001", "EcoTank L3250", "Epson", "impresion", "impresoras", 1450000, 7, "Impresora de tinta continua.", [["Tecnología", "Tinta continua"], ["Color", "Sí"], ["Conexión", "Wi-Fi"]]),
-      product("6602002", "HL-L2400", "Brother", "impresion", "impresoras", 980000, 4, "Impresora láser monocromática.", [["Tecnología", "Láser"], ["Color", "No"], ["Velocidad", "30 ppm"]]),
-      product("6602101", "Tóner TN-2370", "Brother", "impresion", "suministros", 220000, 30, "Suministro para la impresora láser.", [["Tipo", "Tóner"], ["Rendimiento", "2.600 pág."], ["Color", "Negro"]]),
-      product("6602102", "Tinta 544 negra", "Epson", "impresion", "suministros", 89000, 18, "Botella de tinta.", [["Tipo", "Tinta"], ["Presentación", "Botella"], ["Color", "Negro"]]),
-      product("6602201", "Escáner de documentos", "Epson", "impresion", "escaneres", 890000, 4, "Escáner de documentos, con alimentador.", [["Tipo", "Documentos"], ["Alimentador", "Sí"], ["Conexión", "USB"]]),
-      product("6603001", "Switch 24 puertos", "Cisco", "redes", "switches", 1890000, 6, "Switch para el cuarto de red.", [["Puertos", "24"], ["Velocidad", "Gigabit"], ["Montaje", "Rack"]]),
-      product("6603002", "Access point", "Cisco", "redes", "inalambricas", 760000, 9, "Punto de acceso inalámbrico.", [["Banda", "Wi-Fi 6"], ["Montaje", "Techo"], ["PoE", "Sí"]]),
-      product("6603003", "Rack 12U", "HP", "redes", "poder", 640000, 3, "Gabinete de piso pequeño.", [["Altura", "12U"], ["Puerta", "Vidrio"], ["Uso", "Pared"]]),
-      product("6603101", "Multitoma de 6 salidas", "APC", "redes", "poder", 44000, 40, "Protección eléctrica para el puesto.", [["Salidas", "6"], ["Uso", "Escritorio"], ["Protección", "Picos"]]),
-      product("6604001", "Terminal de punto de venta", "Zebra", "pos", "terminales", 2100000, 2, "Equipo de caja.", [["Uso", "Caja"], ["Pantalla", "Táctil"], ["Sistema", "Android"]]),
-      product("6604002", "Lector de código de barras", "Honeywell", "pos", "lectores", 540000, 11, "Lector de códigos para la caja.", [["Tipo", "Pistola"], ["Lectura", "1D y 2D"], ["Conexión", "Inalámbrica"]]),
-      product("6605001", "PowerEdge T150", "Dell", "servidores", "servidores", 8900000, 1, "Servidor de torre.", [["Formato", "Torre"], ["Procesador", "Xeon"], ["RAM", "16 GB"], ["Bahías", "2"]]),
-      product("6605002", "Disco de estado sólido 1 TB", "Samsung", "servidores", "almacenamiento", 420000, 15, "Disco para servidor o equipo de escritorio.", [["Tipo", "SSD"], ["Capacidad", "1 TB"], ["Formato", "2.5\""]]),
-      product("6605003", "Memoria 32 GB", "HP", "servidores", "componentes", 310000, 8, "Componente de servidor.", [["Tipo", "DDR4"], ["Capacidad", "32 GB"], ["Uso", "Servidor"]]),
-      product("6606001", "Galaxy A16", "Samsung", "celulares", "", 1200000, 12, "Teléfono para el día a día.", [["Pantalla", "6.7\""], ["Almacenamiento", "128 GB"], ["Cámara", "50 MP"]]),
-      product("6606002", "iPhone 13", "Apple", "celulares", "", 4200000, 3, "Teléfono Apple.", [["Pantalla", "6.1\""], ["Almacenamiento", "128 GB"], ["Cámara", "12 MP"]]),
-      product("6607001", "iPad 10", "Apple", "computo", "tablets", 2100000, 4, "Tablet para llevar el trabajo.", [["Pantalla", "10.9\""], ["Almacenamiento", "64 GB"], ["Conexión", "Wi-Fi"]]),
-      product("6607002", "Galaxy Tab A9", "Samsung", "computo", "tablets", 980000, 6, "Tablet Samsung.", [["Pantalla", "8.7\""], ["Almacenamiento", "64 GB"], ["Conexión", "Wi-Fi"]]),
-      product("6608001", "Televisor 55 pulgadas", "Samsung", "pantallas", "televisores", 2400000, 5, "Televisor para sala de espera o recepción.", [["Tamaño", "55\""], ["Resolución", "4K"], ["Smart TV", "Sí"]]),
-      product("6608002", "Barra de sonido", "Samsung", "pantallas", "audio", 680000, 8, "Barra de sonido para el televisor.", [["Canales", "2.1"], ["Conexión", "Bluetooth"], ["Subwoofer", "Sí"]])
-    ];
+  var products = [
+    product("6601001", "ThinkPad E14", "Lenovo", "computo", "portatiles", 3200000, 8, "Portátil de trabajo, 14 pulgadas.", [["Pantalla", "14\""], ["RAM", "16 GB"], ["Disco", "512 GB"], ["Procesador", "Core i5"]]),
+    product("6601002", "ProBook 450", "HP", "computo", "portatiles", 2890000, 5, "Portátil para el puesto de la empresa.", [["Pantalla", "15.6\""], ["RAM", "16 GB"], ["Disco", "512 GB"], ["Procesador", "Core i5"]]),
+    product("6601003", "Latitude 3540", "Dell", "computo", "portatiles", 3100000, 3, "Portátil con teclado en español.", [["Pantalla", "15.6\""], ["RAM", "8 GB"], ["Disco", "256 GB"], ["Teclado", "Español"]]),
+    product("6601101", "ProDesk 400", "HP", "computo", "escritorio", 2100000, 4, "Torre para dejar en el escritorio.", [["Tipo", "Torre"], ["RAM", "16 GB"], ["Disco", "512 GB"], ["Sistema", "Windows"]]),
+    product("6601102", "ThinkCentre M70", "Lenovo", "computo", "escritorio", 2400000, 2, "Equipo de escritorio compacto.", [["Tipo", "Mini"], ["RAM", "16 GB"], ["Disco", "512 GB"], ["Sistema", "Windows"]]),
+    product("6601201", "Monitor 24 pulgadas", "Dell", "monitores", "", 890000, 14, "Monitor de oficina, para el día a día.", [["Tamaño", "24\""], ["Panel", "IPS"], ["Resolución", "Full HD"], ["Uso", "Oficina"]]),
+    product("6601202", "Monitor 27 pulgadas", "Samsung", "monitores", "", 1100000, 6, "Pantalla para el puesto de trabajo.", [["Tamaño", "27\""], ["Panel", "IPS"], ["Resolución", "QHD"], ["Uso", "Oficina"]]),
+    product("6601203", "Pantalla comercial 55 pulgadas", "Samsung", "monitores", "", 3100000, 0, "Pantalla para sala o vidriera.", [["Tamaño", "55\""], ["Uso", "Comercial"], ["Resolución", "4K"]]),
+    product("6601301", "Mouse inalámbrico", "HP", "computo", "accesorios", 89000, 20, "Accesorio de escritorio.", [["Conexión", "Inalámbrica"], ["Sensor", "Óptico"], ["Uso", "Escritorio"]]),
+    product("6601303", "Combo teclado y mouse", "Dell", "computo", "accesorios", 75000, 24, "Teclado y mouse para el puesto.", [["Conexión", "Inalámbrica"], ["Incluye", "Teclado y mouse"], ["Uso", "Escritorio"]]),
+    product("6601302", "Base de conexión", "Lenovo", "computo", "accesorios", 420000, 0, "Base para conectar el portátil al puesto.", [["Puertos", "USB-C"], ["Video", "HDMI"], ["Red", "Ethernet"], ["Uso", "Portátil"]]),
+    product("6601401", "Cable HDMI 2 m", "HP", "computo", "cables", 45000, 30, "Cable de video para el monitor o el televisor.", [["Largo", "2 m"], ["Conector", "HDMI"], ["Uso", "Video"]]),
+    product("6602001", "EcoTank L3250", "Epson", "impresion", "impresoras", 1450000, 7, "Impresora de tinta continua.", [["Tecnología", "Tinta continua"], ["Color", "Sí"], ["Conexión", "Wi-Fi"]]),
+    product("6602002", "HL-L2400", "Brother", "impresion", "impresoras", 980000, 4, "Impresora láser monocromática.", [["Tecnología", "Láser"], ["Color", "No"], ["Velocidad", "30 ppm"]]),
+    product("6602101", "Tóner TN-2370", "Brother", "impresion", "suministros", 220000, 30, "Suministro para la impresora láser.", [["Tipo", "Tóner"], ["Rendimiento", "2.600 pág."], ["Color", "Negro"]]),
+    product("6602102", "Tinta 544 negra", "Epson", "impresion", "suministros", 89000, 18, "Botella de tinta.", [["Tipo", "Tinta"], ["Presentación", "Botella"], ["Color", "Negro"]]),
+    product("6602201", "Escáner de documentos", "Epson", "impresion", "escaneres", 890000, 4, "Escáner de documentos, con alimentador.", [["Tipo", "Documentos"], ["Alimentador", "Sí"], ["Conexión", "USB"]]),
+    product("6603001", "Switch 24 puertos", "Cisco", "redes", "switches", 1890000, 6, "Switch para el cuarto de red.", [["Puertos", "24"], ["Velocidad", "Gigabit"], ["Montaje", "Rack"]]),
+    product("6603002", "Access point", "Cisco", "redes", "inalambricas", 760000, 9, "Punto de acceso inalámbrico.", [["Banda", "Wi-Fi 6"], ["Montaje", "Techo"], ["PoE", "Sí"]]),
+    product("6603003", "Rack 12U", "HP", "redes", "poder", 640000, 3, "Gabinete de piso pequeño.", [["Altura", "12U"], ["Puerta", "Vidrio"], ["Uso", "Pared"]]),
+    product("6603101", "Multitoma de 6 salidas", "APC", "redes", "poder", 44000, 40, "Protección eléctrica para el puesto.", [["Salidas", "6"], ["Uso", "Escritorio"], ["Protección", "Picos"]]),
+    product("6604001", "Terminal de punto de venta", "Zebra", "pos", "terminales", 2100000, 2, "Equipo de caja.", [["Uso", "Caja"], ["Pantalla", "Táctil"], ["Sistema", "Android"]]),
+    product("6604002", "Lector de código de barras", "Honeywell", "pos", "lectores", 540000, 11, "Lector de códigos para la caja.", [["Tipo", "Pistola"], ["Lectura", "1D y 2D"], ["Conexión", "Inalámbrica"]]),
+    product("6605001", "PowerEdge T150", "Dell", "servidores", "servidores", 8900000, 1, "Servidor de torre.", [["Formato", "Torre"], ["Procesador", "Xeon"], ["RAM", "16 GB"], ["Bahías", "2"]]),
+    product("6605002", "Disco de estado sólido 1 TB", "Samsung", "servidores", "almacenamiento", 420000, 15, "Disco para servidor o equipo de escritorio.", [["Tipo", "SSD"], ["Capacidad", "1 TB"], ["Formato", "2.5\""]]),
+    product("6605003", "Memoria 32 GB", "HP", "servidores", "componentes", 310000, 8, "Componente de servidor.", [["Tipo", "DDR4"], ["Capacidad", "32 GB"], ["Uso", "Servidor"]]),
+    product("6606001", "Galaxy A16", "Samsung", "celulares", "", 1200000, 12, "Teléfono para el día a día.", [["Pantalla", "6.7\""], ["Almacenamiento", "128 GB"], ["Cámara", "50 MP"]]),
+    product("6606002", "iPhone 13", "Apple", "celulares", "", 4200000, 3, "Teléfono Apple.", [["Pantalla", "6.1\""], ["Almacenamiento", "128 GB"], ["Cámara", "12 MP"]]),
+    product("6607001", "iPad 10", "Apple", "computo", "tablets", 2100000, 4, "Tablet para llevar el trabajo.", [["Pantalla", "10.9\""], ["Almacenamiento", "64 GB"], ["Conexión", "Wi-Fi"]]),
+    product("6607002", "Galaxy Tab A9", "Samsung", "computo", "tablets", 980000, 6, "Tablet Samsung.", [["Pantalla", "8.7\""], ["Almacenamiento", "64 GB"], ["Conexión", "Wi-Fi"]]),
+    product("6608001", "Televisor 55 pulgadas", "Samsung", "pantallas", "televisores", 2400000, 5, "Televisor para sala de espera o recepción.", [["Tamaño", "55\""], ["Resolución", "4K"], ["Smart TV", "Sí"]]),
+    product("6608002", "Barra de sonido", "Samsung", "pantallas", "audio", 680000, 8, "Barra de sonido para el televisor.", [["Canales", "2.1"], ["Conexión", "Bluetooth"], ["Subwoofer", "Sí"]])
+  ];
 
-    var limits = priceLimits(products);
-    var CARD_SPEC_LIMIT = 3;
-    var SLIDE_INTERVAL_MS = 6000;
-    var BEST_SELLER_SKUS = ["6602001", "6601303", "6603101", "6601203"];
-    var WHATSAPP_URL = "https://wa.me/573132688245";
-    var PRODUCT_PHOTO_DIR = "imagenes/v3/productos/";
-    var SCENE_BY_SKU = {
-      "6601001": "imagenes/v3/puerta-portatiles.jpg",
-      "6602001": "imagenes/v3/puerta-impresoras.jpg",
-      "6604001": "imagenes/v3/puerta-pos.jpg",
-      "6606001": "imagenes/v3/puerta-celulares.jpg"
-    };
-    var selection = {
-      screen: "home",
-      family: "computo",
-      group: "",
-      brands: [],
-      priceMin: limits.low,
-      priceMax: limits.high,
-      onlyAvailable: false,
-      sort: "featured",
-      query: "",
-      productId: "",
-      quantity: 1
-    };
-    var cartUnits = 0;
+  var limits = priceLimits(products);
+  var CARD_SPEC_LIMIT = 3;
+  var SLIDE_INTERVAL_MS = 6000;
+  var BEST_SELLER_SKUS = ["6602001", "6601303", "6603101", "6601203"];
+  var WHATSAPP_URL = "https://wa.me/573132688245";
+  var PRODUCT_PHOTO_DIR = "imagenes/v3/productos/";
+  var SCENE_BY_SKU = {
+    "6601001": "imagenes/v3/puerta-portatiles.jpg",
+    "6602001": "imagenes/v3/puerta-impresoras.jpg",
+    "6604001": "imagenes/v3/puerta-pos.jpg",
+    "6606001": "imagenes/v3/puerta-celulares.jpg"
+  };
+  var selection = {
+    screen: "home",
+    family: "computo",
+    group: "",
+    brands: [],
+    priceMin: limits.low,
+    priceMax: limits.high,
+    onlyAvailable: false,
+    sort: "featured",
+    query: "",
+    productId: "",
+    quantity: 1
+  };
+  var cartUnits = 0;
 
-    var home = document.getElementById("home");
-    var listing = document.getElementById("listing");
-    var detail = document.getElementById("detail");
-    var grid = document.getElementById("grid");
-    var menu = document.getElementById("catalogo");
-    var services = document.getElementById("services");
-    var backdrop = document.getElementById("backdrop");
-    var openServices = document.getElementById("open-services");
+  var home = document.getElementById("home");
+  var listing = document.getElementById("listing");
+  var detail = document.getElementById("detail");
+  var grid = document.getElementById("grid");
+  var menu = document.getElementById("catalogo");
+  var services = document.getElementById("services");
+  var backdrop = document.getElementById("backdrop");
+  var openServices = document.getElementById("open-services");
 
-    function product(sku, name, brand, family, group, price, stock, summary, specs) {
-      return { sku: sku, name: name, brand: brand, family: family, group: group, price: price, stock: stock, summary: summary, specs: specs || [] };
-    }
+  function product(sku, name, brand, family, group, price, stock, summary, specs) {
+    return { sku: sku, name: name, brand: brand, family: family, group: group, price: price, stock: stock, summary: summary, specs: specs || [] };
+  }
 
-    function priceLimits(list) {
-      var low = list[0].price;
-      var high = list[0].price;
-      list.forEach(function (item) {
-        low = Math.min(low, item.price);
-        high = Math.max(high, item.price);
-      });
-      return { low: low, high: high };
-    }
+  function priceLimits(list) {
+    var low = list[0].price;
+    var high = list[0].price;
+    list.forEach(function (item) {
+      low = Math.min(low, item.price);
+      high = Math.max(high, item.price);
+    });
+    return { low: low, high: high };
+  }
 
-    function money(value) {
-      return "$ " + value.toLocaleString("es-CO");
-    }
+  function money(value) {
+    return "$ " + value.toLocaleString("es-CO");
+  }
 
-    function familyById(id) {
-      return families.filter(function (family) { return family.id === id; })[0];
-    }
+  function familyById(id) {
+    return families.filter(function (family) { return family.id === id; })[0];
+  }
 
-    function groupName(family, groupId) {
-      var found = family.groups.filter(function (group) { return group[0] === groupId; })[0];
-      return found ? found[1] : "";
-    }
+  function groupName(family, groupId) {
+    var found = family.groups.filter(function (group) { return group[0] === groupId; })[0];
+    return found ? found[1] : "";
+  }
 
-    function element(tag, className, text) {
-      var node = document.createElement(tag);
-      if (className) node.className = className;
-      if (text !== undefined) node.textContent = text;
-      return node;
-    }
+  function element(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
 
-    function buildMenu() {
-      families.forEach(function (family) {
-        var item = element("li", "item");
-        var label = element("button", "label", family.name);
-        label.type = "button";
-        label.addEventListener("click", function (event) {
-          if (window.matchMedia("(max-width: 60rem)").matches && family.groups.length) {
-            event.stopPropagation();
-            var open = item.classList.toggle("is-open");
-            label.setAttribute("aria-expanded", open ? "true" : "false");
-            return;
-          }
-          showListing(family.id, "");
-        });
-        if (family.groups.length) {
-          label.append(element("span", "chevron"));
-          label.setAttribute("aria-expanded", "false");
-        }
-        item.append(label);
-        if (family.groups.length) {
-          var submenu = element("ul", "submenu");
-          family.groups.forEach(function (group) {
-            var entry = element("li");
-            var choice = element("button", "", group[1]);
-            choice.type = "button";
-            choice.addEventListener("click", function () {
-              item.classList.remove("is-open");
-              label.setAttribute("aria-expanded", "false");
-              showListing(family.id, group[0]);
-            });
-            entry.append(choice);
-            submenu.append(entry);
-          });
-          item.append(submenu);
-        }
-        menu.append(item);
-      });
-      var brandsItem = element("li", "item");
-      var brandsLabel = element("button", "label", "Marcas");
-      brandsLabel.type = "button";
-      brandsLabel.append(element("span", "chevron"));
-      brandsLabel.setAttribute("aria-expanded", "false");
-      brandsLabel.addEventListener("click", function (event) {
-        if (window.matchMedia("(max-width: 60rem)").matches) {
+  function buildMenu() {
+    families.forEach(function (family) {
+      var item = element("li", "item");
+      var label = element("button", "label", family.name);
+      label.type = "button";
+      label.addEventListener("click", function (event) {
+        if (window.matchMedia("(max-width: 60rem)").matches && family.groups.length) {
           event.stopPropagation();
-          var open = brandsItem.classList.toggle("is-open");
-          brandsLabel.setAttribute("aria-expanded", open ? "true" : "false");
-        }
-      });
-      var brandMenu = element("ul", "submenu columns");
-      brands.forEach(function (brand) {
-        var entry = element("li");
-        var choice = element("button", "", brand);
-        choice.type = "button";
-        choice.addEventListener("click", function () {
-          brandsItem.classList.remove("is-open");
-          brandsLabel.setAttribute("aria-expanded", "false");
-          showBrand(brand);
-        });
-        entry.append(choice);
-        brandMenu.append(entry);
-      });
-      brandsItem.append(brandsLabel, brandMenu);
-      menu.append(brandsItem);
-    }
-
-    function buildBrandFilters() {
-      var list = document.getElementById("brand-list");
-      brands.forEach(function (brand) {
-        var item = element("li");
-        var label = element("label");
-        var box = document.createElement("input");
-        box.type = "checkbox";
-        box.value = brand;
-        box.addEventListener("change", function () {
-          selection.brands = selectedBrands();
-          render();
-        });
-        label.append(box, document.createTextNode(brand));
-        item.append(label);
-        list.append(item);
-      });
-    }
-
-    function selectedBrands() {
-      return Array.prototype.map.call(
-        document.querySelectorAll("#brand-list input:checked"),
-        function (box) { return box.value; }
-      );
-    }
-
-    function syncBrandChecks() {
-      document.querySelectorAll("#brand-list input").forEach(function (box) {
-        box.checked = selection.brands.indexOf(box.value) !== -1;
-      });
-    }
-
-    function visibleProducts() {
-      return products.filter(function (item) {
-        if (selection.family && item.family !== selection.family) return false;
-        if (selection.group && item.group !== selection.group) return false;
-        if (selection.brands.length && selection.brands.indexOf(item.brand) === -1) return false;
-        if (item.price < selection.priceMin || item.price > selection.priceMax) return false;
-        if (selection.onlyAvailable && item.stock <= 0) return false;
-        if (selection.query) {
-          var haystack = (item.name + " " + item.brand).toLowerCase();
-          if (haystack.indexOf(selection.query) === -1) return false;
-        }
-        return true;
-      }).sort(compareProducts);
-    }
-
-    function compareProducts(left, right) {
-      if (selection.sort === "price-asc") return left.price - right.price;
-      if (selection.sort === "price-desc") return right.price - left.price;
-      if (selection.sort === "name") return left.name.localeCompare(right.name, "es");
-      return 0;
-    }
-
-    function showListing(familyId, groupId) {
-      setMenu(false);
-      var leavingHome = selection.screen === "home";
-      selection.screen = "listing";
-      selection.family = familyId;
-      selection.group = groupId || "";
-      selection.brands = [];
-      selection.productId = "";
-      syncBrandChecks();
-      render();
-      if (leavingHome) listing.scrollIntoView({ block: "start" });
-    }
-
-    function showBrand(brand) {
-      setMenu(false);
-      selection.screen = "listing";
-      selection.family = "";
-      selection.group = "";
-      selection.brands = [brand];
-      selection.productId = "";
-      syncBrandChecks();
-      render();
-    }
-
-    function clearFilters() {
-      selection.brands = [];
-      selection.priceMin = limits.low;
-      selection.priceMax = limits.high;
-      selection.onlyAvailable = false;
-      selection.sort = "featured";
-      selection.query = "";
-      document.getElementById("query").value = "";
-      document.getElementById("sort").value = "featured";
-      document.getElementById("only-available").checked = false;
-      syncBrandChecks();
-      setPrice(limits.low, limits.high);
-    }
-
-    function showHome() {
-      selection.screen = "home";
-      selection.family = "computo";
-      selection.group = "";
-      selection.brands = [];
-      selection.productId = "";
-      selection.query = "";
-      document.getElementById("query").value = "";
-      syncBrandChecks();
-      render();
-    }
-
-    function render() {
-      if (selection.productId) renderProduct();
-      else if (selection.screen === "home") renderHome();
-      else renderListing();
-    }
-
-    function renderHome() {
-      home.hidden = false;
-      listing.hidden = true;
-      detail.hidden = true;
-    }
-
-    function renderListing() {
-      home.hidden = true;
-      listing.hidden = false;
-      detail.hidden = true;
-      var family = familyById(selection.family);
-      var title = family ? family.name : "Resultados";
-      if (family && selection.group) title = groupName(family, selection.group);
-      if (!family && selection.brands.length === 1) title = selection.brands[0];
-      document.getElementById("listing-title").textContent = title;
-      var trail = document.getElementById("listing-crumb");
-      trail.replaceChildren(crumbButton("Inicio"));
-      if (family) {
-        trail.append(document.createTextNode(" / "));
-        trail.append(familyCrumb(family));
-        if (selection.group) trail.append(document.createTextNode(" / " + groupName(family, selection.group)));
-      } else if (selection.brands.length === 1) {
-        trail.append(document.createTextNode(" / " + selection.brands[0]));
-      }
-      renderGroupChips(family);
-      var found = visibleProducts();
-      document.getElementById("listing-count").textContent = found.length + (found.length === 1 ? " producto" : " productos");
-      var empty = document.getElementById("empty");
-      empty.hidden = found.length > 0;
-      document.getElementById("empty-copy").textContent = categoryHasExamples(family)
-        ? "Ningún producto coincide con estos filtros."
-        : "Pronto vas a ver productos aquí.";
-      document.getElementById("clear-filters").hidden = !categoryHasExamples(family);
-      grid.replaceChildren();
-      found.forEach(function (item) { grid.append(card(item)); });
-    }
-
-    function familyCrumb(family) {
-      var button = element("button", "", family.name);
-      button.type = "button";
-      button.addEventListener("click", function () {
-        selection.group = "";
-        render();
-      });
-      return button;
-    }
-
-    function categoryHasExamples(family) {
-      return products.some(function (item) {
-        if (family && item.family !== family.id) return false;
-        if (family && selection.group && item.group !== selection.group) return false;
-        return true;
-      });
-    }
-
-    function renderGroupChips(family) {
-      var host = document.getElementById("group-chips");
-      host.replaceChildren();
-      if (!family || !family.groups.length) {
-        host.hidden = true;
-        return;
-      }
-      host.hidden = false;
-      host.append(chipButton("Todo", ""));
-      family.groups.forEach(function (group) {
-        host.append(chipButton(group[1], group[0]));
-      });
-    }
-
-    function chipButton(label, groupId) {
-      var button = element("button", "chip", label);
-      button.type = "button";
-      if ((selection.group || "") === groupId) button.setAttribute("aria-current", "true");
-      button.addEventListener("click", function () {
-        selection.group = groupId;
-        render();
-      });
-      return button;
-    }
-
-    function crumbButton(label) {
-      var button = element("button", "", label);
-      button.type = "button";
-      button.addEventListener("click", showHome);
-      return button;
-    }
-
-    function card(item, emphasize) {
-      var article = element("article", "card");
-      article.append(shot(item));
-      var body = element("div", "card-body");
-      body.append(element("p", "brand", item.brand));
-      var title = element("h3");
-      var opener = element("button", "open-product", item.name);
-      opener.type = "button";
-      opener.addEventListener("click", function () { openProduct(item.sku); });
-      title.append(opener);
-      body.append(title, element("p", "price", money(item.price)), stockLine(item), specList(item, CARD_SPEC_LIMIT));
-      article.append(body);
-      article.append(item.stock > 0 ? cartButton(item, emphasize) : askLink(item));
-      return article;
-    }
-
-    function cartButton(item, emphasize) {
-      var buy = element("button", emphasize ? "buy is-emphasis" : "buy", "Agregar al carrito");
-      buy.type = "button";
-      buy.addEventListener("click", function () { addToCart(item, 1, buy); });
-      return buy;
-    }
-
-    function askLink(item) {
-      var link = element("a", "ask", "Consúltalo por WhatsApp");
-      link.href = WHATSAPP_URL + "?text=" + encodeURIComponent("Hola, me interesa " + item.name + " y está agotado.");
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      return link;
-    }
-
-    function shot(item) {
-      var figure = element("div", "shot");
-      figure.append(productPhoto(item, ""));
-      return figure;
-    }
-
-    function productPhoto(item, alt) {
-      var image = document.createElement("img");
-      image.src = SCENE_BY_SKU[item.sku] || PRODUCT_PHOTO_DIR + item.sku + ".jpg";
-      image.alt = alt;
-      image.loading = "lazy";
-      image.decoding = "async";
-      return image;
-    }
-
-    function specList(item, limit) {
-      var list = element("ul", "specs");
-      var rows = item.specs || [];
-      var visible = typeof limit === "number" ? rows.slice(0, limit) : rows;
-      visible.forEach(function (pair) {
-        var row = document.createElement("li");
-        var label = document.createElement("span");
-        label.textContent = pair[0];
-        var value = document.createElement("b");
-        value.textContent = pair[1];
-        row.append(label, value);
-        list.append(row);
-      });
-      return list;
-    }
-
-    function stockText(item) {
-      if (item.stock <= 0) return "Agotado";
-      if (item.stock === 1) return "1 disponible";
-      return item.stock + " disponibles";
-    }
-
-    function stockLine(item) {
-      var line = element("p", "stock", stockText(item));
-      if (item.stock <= 0) line.classList.add("is-out");
-      return line;
-    }
-
-    function openProduct(sku) {
-      selection.productId = sku;
-      selection.quantity = 1;
-      render();
-      detail.scrollIntoView({ block: "start" });
-    }
-
-    function renderProduct() {
-      var item = products.filter(function (entry) { return entry.sku === selection.productId; })[0];
-      if (!item) {
-        selection.productId = "";
-        selection.screen = "listing";
-        render();
-        return;
-      }
-      home.hidden = true;
-      listing.hidden = true;
-      detail.hidden = false;
-      var family = familyById(item.family);
-      var trail = document.getElementById("detail-crumb");
-      trail.replaceChildren(crumbButton("Inicio"));
-      trail.append(document.createTextNode(" / " + family.name));
-      if (item.group) trail.append(document.createTextNode(" / " + groupName(family, item.group)));
-      var panel = document.getElementById("product");
-      panel.replaceChildren();
-      var figure = element("div", "product-shot");
-      figure.append(productPhoto(item, item.name));
-      var copy = element("div", "product-copy");
-      copy.append(element("p", "brand", item.brand), element("h2", "", item.name), element("p", "price", money(item.price)), stockLine(item), specList(item), element("p", "summary", item.summary), element("p", "note", "El precio y la disponibilidad se confirman al pedir."));
-      var purchase = element("div", "purchase");
-      if (item.stock > 0) purchase.append(quantityControl(item), buyButton(item));
-      else purchase.append(askLink(item));
-      var meta = element("p", "meta");
-      meta.append(element("span", "", "SKU: " + item.sku), element("span", "", "Categoría: " + family.name + (item.group ? " / " + groupName(family, item.group) : "")));
-      copy.append(purchase, element("p", "added", ""), meta);
-      panel.append(figure, copy);
-    }
-
-    function quantityControl(item) {
-      var wrap = element("div", "quantity");
-      var less = element("button", "", "−");
-      less.type = "button";
-      less.setAttribute("aria-label", "Disminuir cantidad");
-      var field = document.createElement("input");
-      field.type = "number";
-      field.min = "1";
-      field.max = String(Math.max(item.stock, 1));
-      field.value = String(selection.quantity);
-      field.setAttribute("aria-label", "Cantidad");
-      var more = element("button", "", "+");
-      more.type = "button";
-      more.setAttribute("aria-label", "Aumentar cantidad");
-      less.addEventListener("click", function () { setQuantity(item, selection.quantity - 1, field); });
-      more.addEventListener("click", function () { setQuantity(item, selection.quantity + 1, field); });
-      field.addEventListener("change", function () { setQuantity(item, Number(field.value), field); });
-      wrap.append(less, field, more);
-      return wrap;
-    }
-
-    function setQuantity(item, value, field) {
-      var next = Math.min(Math.max(1, value || 1), Math.max(item.stock, 1));
-      selection.quantity = next;
-      field.value = String(next);
-    }
-
-    function buyButton(item) {
-      var button = element("button", "primary", "Agregar al carrito");
-      button.type = "button";
-      button.addEventListener("click", function () { addToCart(item, selection.quantity, button); });
-      return button;
-    }
-
-    function addToCart(item, units, source) {
-      if (item.stock <= 0) return;
-      cartUnits += units;
-      var badge = document.getElementById("cart-count");
-      badge.hidden = false;
-      badge.textContent = String(cartUnits);
-      var unitsLabel = cartUnits === 1 ? "1 producto" : cartUnits + " productos";
-      document.getElementById("cart-button").setAttribute("aria-label", "Carrito, " + unitsLabel);
-      var host = source.closest(".product-copy");
-      var note = host ? host.querySelector(".added") : null;
-      var confirmation = item.name + " quedó en el carrito.";
-      if (note) note.textContent = confirmation;
-      else document.getElementById("home-added").textContent = confirmation;
-    }
-
-    function bindPrice() {
-      var minField = document.getElementById("price-min");
-      var maxField = document.getElementById("price-max");
-      var minRange = document.getElementById("range-min");
-      var maxRange = document.getElementById("range-max");
-      [minField, maxField, minRange, maxRange].forEach(function (field) {
-        field.min = String(limits.low);
-        field.max = String(limits.high);
-      });
-      minField.value = String(limits.low);
-      maxField.value = String(limits.high);
-      minRange.value = String(limits.low);
-      maxRange.value = String(limits.high);
-      minField.addEventListener("change", function () { setPrice(Number(minField.value), selection.priceMax); });
-      maxField.addEventListener("change", function () { setPrice(selection.priceMin, Number(maxField.value)); });
-      minRange.addEventListener("input", function () { setPrice(Number(minRange.value), selection.priceMax); });
-      maxRange.addEventListener("input", function () { setPrice(selection.priceMin, Number(maxRange.value)); });
-    }
-
-    function setPrice(minValue, maxValue) {
-      var low = Math.min(minValue, maxValue);
-      var high = Math.max(minValue, maxValue);
-      selection.priceMin = Math.max(limits.low, low);
-      selection.priceMax = Math.min(limits.high, high);
-      document.getElementById("price-min").value = String(selection.priceMin);
-      document.getElementById("price-max").value = String(selection.priceMax);
-      document.getElementById("range-min").value = String(selection.priceMin);
-      document.getElementById("range-max").value = String(selection.priceMax);
-      render();
-    }
-
-    function menuIsMobile() {
-      return window.matchMedia("(max-width: 60rem)").matches;
-    }
-
-    function setMenu(open) {
-      var catalog = document.querySelector(".catalog");
-      var toggle = document.querySelector(".catalog-toggle");
-      var panel = document.getElementById("menu-panel");
-      var shade = document.getElementById("menu-backdrop");
-      if (open && !menuIsMobile()) return;
-      if (open) setServices(false, false);
-      catalog.classList.toggle("is-open", open);
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      panel.inert = menuIsMobile() && !open;
-      if (open) {
-        shade.hidden = false;
-        window.requestAnimationFrame(function () {
-          shade.classList.add("is-open");
-          document.getElementById("close-menu").focus();
-        });
-        return;
-      }
-      shade.classList.remove("is-open");
-      window.setTimeout(function () {
-        if (catalog.classList.contains("is-open")) return;
-        shade.hidden = true;
-      }, 320);
-    }
-
-    function setServices(open, restoreFocus) {
-      openServices.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open) {
-        setMenu(false);
-        services.hidden = false;
-        backdrop.hidden = false;
-        window.requestAnimationFrame(function () {
-          services.classList.add("is-open");
-          backdrop.classList.add("is-open");
-          document.getElementById("close-services").focus();
-        });
-        return;
-      }
-      services.classList.remove("is-open");
-      backdrop.classList.remove("is-open");
-      window.setTimeout(function () {
-        if (services.classList.contains("is-open")) return;
-        services.hidden = true;
-        backdrop.hidden = true;
-        if (restoreFocus !== false) openServices.focus();
-      }, 320);
-    }
-
-    function clearContactErrors(form) {
-      form.querySelectorAll(".field-error").forEach(function (node) {
-        node.hidden = true;
-        node.textContent = "";
-      });
-    }
-
-    function showContactError(field, text) {
-      var error = document.getElementById(field.id + "-error");
-      error.hidden = false;
-      error.textContent = text;
-    }
-
-    function contactProblem(form) {
-      var name = form.querySelector("#contact-name");
-      var email = form.querySelector("#contact-email");
-      var message = form.querySelector("#contact-message");
-      if (!name.value.trim()) return { field: name, text: "Escribe tu nombre, por favor." };
-      if (!email.value.trim() || !email.checkValidity()) return { field: email, text: "Escribe un correo válido, por favor." };
-      if (!message.value.trim()) return { field: message, text: "Escribe un mensaje, por favor." };
-      return null;
-    }
-
-    function bindContact() {
-      var form = document.getElementById("contact-form");
-      var done = document.getElementById("contact-done");
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        done.hidden = true;
-        clearContactErrors(form);
-        var problem = contactProblem(form);
-        if (problem) {
-          showContactError(problem.field, problem.text);
-          problem.field.focus();
+          var open = item.classList.toggle("is-open");
+          label.setAttribute("aria-expanded", open ? "true" : "false");
           return;
         }
-        form.reset();
-        done.hidden = false;
+        showListing(family.id, "");
       });
-    }
-
-    function focusMenuToggle() {
-      document.querySelector(".catalog-toggle").focus();
-    }
-
-    document.getElementById("sort").addEventListener("change", function (event) {
-      selection.sort = event.target.value;
-      render();
-    });
-    document.getElementById("only-available").addEventListener("change", function (event) {
-      selection.onlyAvailable = event.target.checked;
-      render();
-    });
-    document.getElementById("query").addEventListener("input", function (event) {
-      selection.query = event.target.value.trim().toLowerCase();
-      selection.productId = "";
-      if (selection.screen === "home") {
-        selection.family = "";
-        selection.group = "";
-        selection.brands = [];
-        syncBrandChecks();
+      if (family.groups.length) {
+        label.append(element("span", "chevron"));
+        label.setAttribute("aria-expanded", "false");
       }
+      item.append(label);
+      if (family.groups.length) {
+        var submenu = element("ul", "submenu");
+        family.groups.forEach(function (group) {
+          var entry = element("li");
+          var choice = element("button", "", group[1]);
+          choice.type = "button";
+          choice.addEventListener("click", function () {
+            item.classList.remove("is-open");
+            label.setAttribute("aria-expanded", "false");
+            showListing(family.id, group[0]);
+          });
+          entry.append(choice);
+          submenu.append(entry);
+        });
+        item.append(submenu);
+      }
+      menu.append(item);
+    });
+    var brandsItem = element("li", "item");
+    var brandsLabel = element("button", "label", "Marcas");
+    brandsLabel.type = "button";
+    brandsLabel.append(element("span", "chevron"));
+    brandsLabel.setAttribute("aria-expanded", "false");
+    brandsLabel.addEventListener("click", function (event) {
+      if (window.matchMedia("(max-width: 60rem)").matches) {
+        event.stopPropagation();
+        var open = brandsItem.classList.toggle("is-open");
+        brandsLabel.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+    });
+    var brandMenu = element("ul", "submenu columns");
+    brands.forEach(function (brand) {
+      var entry = element("li");
+      var choice = element("button", "", brand);
+      choice.type = "button";
+      choice.addEventListener("click", function () {
+        brandsItem.classList.remove("is-open");
+        brandsLabel.setAttribute("aria-expanded", "false");
+        showBrand(brand);
+      });
+      entry.append(choice);
+      brandMenu.append(entry);
+    });
+    brandsItem.append(brandsLabel, brandMenu);
+    menu.append(brandsItem);
+  }
+
+  function buildBrandFilters() {
+    var list = document.getElementById("brand-list");
+    brands.forEach(function (brand) {
+      var item = element("li");
+      var label = element("label");
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.value = brand;
+      box.addEventListener("change", function () {
+        selection.brands = selectedBrands();
+        render();
+      });
+      label.append(box, document.createTextNode(brand));
+      item.append(label);
+      list.append(item);
+    });
+  }
+
+  function selectedBrands() {
+    return Array.prototype.map.call(
+            document.querySelectorAll("#brand-list input:checked"),
+            function (box) { return box.value; }
+    );
+  }
+
+  function syncBrandChecks() {
+    document.querySelectorAll("#brand-list input").forEach(function (box) {
+      box.checked = selection.brands.indexOf(box.value) !== -1;
+    });
+  }
+
+  function visibleProducts() {
+    return products.filter(function (item) {
+      if (selection.family && item.family !== selection.family) return false;
+      if (selection.group && item.group !== selection.group) return false;
+      if (selection.brands.length && selection.brands.indexOf(item.brand) === -1) return false;
+      if (item.price < selection.priceMin || item.price > selection.priceMax) return false;
+      if (selection.onlyAvailable && item.stock <= 0) return false;
+      if (selection.query) {
+        var haystack = (item.name + " " + item.brand).toLowerCase();
+        if (haystack.indexOf(selection.query) === -1) return false;
+      }
+      return true;
+    }).sort(compareProducts);
+  }
+
+  function compareProducts(left, right) {
+    if (selection.sort === "price-asc") return left.price - right.price;
+    if (selection.sort === "price-desc") return right.price - left.price;
+    if (selection.sort === "name") return left.name.localeCompare(right.name, "es");
+    return 0;
+  }
+
+  function showListing(familyId, groupId) {
+    setMenu(false);
+    var leavingHome = selection.screen === "home";
+    selection.screen = "listing";
+    selection.family = familyId;
+    selection.group = groupId || "";
+    selection.brands = [];
+    selection.productId = "";
+    syncBrandChecks();
+    render();
+    if (leavingHome) listing.scrollIntoView({ block: "start" });
+  }
+
+  function showBrand(brand) {
+    setMenu(false);
+    selection.screen = "listing";
+    selection.family = "";
+    selection.group = "";
+    selection.brands = [brand];
+    selection.productId = "";
+    syncBrandChecks();
+    render();
+  }
+
+  function clearFilters() {
+    selection.brands = [];
+    selection.priceMin = limits.low;
+    selection.priceMax = limits.high;
+    selection.onlyAvailable = false;
+    selection.sort = "featured";
+    selection.query = "";
+    document.getElementById("query").value = "";
+    document.getElementById("sort").value = "featured";
+    document.getElementById("only-available").checked = false;
+    syncBrandChecks();
+    setPrice(limits.low, limits.high);
+  }
+
+  function showHome() {
+    selection.screen = "home";
+    selection.family = "computo";
+    selection.group = "";
+    selection.brands = [];
+    selection.productId = "";
+    selection.query = "";
+    document.getElementById("query").value = "";
+    syncBrandChecks();
+    render();
+  }
+
+  function render() {
+    if (selection.productId) renderProduct();
+    else if (selection.screen === "home") renderHome();
+    else renderListing();
+  }
+
+  function renderHome() {
+    home.hidden = false;
+    listing.hidden = true;
+    detail.hidden = true;
+  }
+
+  function renderListing() {
+    home.hidden = true;
+    listing.hidden = false;
+    detail.hidden = true;
+    var family = familyById(selection.family);
+    var title = family ? family.name : "Resultados";
+    if (family && selection.group) title = groupName(family, selection.group);
+    if (!family && selection.brands.length === 1) title = selection.brands[0];
+    document.getElementById("listing-title").textContent = title;
+    var trail = document.getElementById("listing-crumb");
+    trail.replaceChildren(crumbButton("Inicio"));
+    if (family) {
+      trail.append(document.createTextNode(" / "));
+      trail.append(familyCrumb(family));
+      if (selection.group) trail.append(document.createTextNode(" / " + groupName(family, selection.group)));
+    } else if (selection.brands.length === 1) {
+      trail.append(document.createTextNode(" / " + selection.brands[0]));
+    }
+    renderGroupChips(family);
+    var found = visibleProducts();
+    document.getElementById("listing-count").textContent = found.length + (found.length === 1 ? " producto" : " productos");
+    var empty = document.getElementById("empty");
+    empty.hidden = found.length > 0;
+    document.getElementById("empty-copy").textContent = categoryHasExamples(family)
+            ? "Ningún producto coincide con estos filtros."
+            : "Pronto vas a ver productos aquí.";
+    document.getElementById("clear-filters").hidden = !categoryHasExamples(family);
+    grid.replaceChildren();
+    found.forEach(function (item) { grid.append(card(item)); });
+  }
+
+  function familyCrumb(family) {
+    var button = element("button", "", family.name);
+    button.type = "button";
+    button.addEventListener("click", function () {
+      selection.group = "";
+      render();
+    });
+    return button;
+  }
+
+  function categoryHasExamples(family) {
+    return products.some(function (item) {
+      if (family && item.family !== family.id) return false;
+      if (family && selection.group && item.group !== selection.group) return false;
+      return true;
+    });
+  }
+
+  function renderGroupChips(family) {
+    var host = document.getElementById("group-chips");
+    host.replaceChildren();
+    if (!family || !family.groups.length) {
+      host.hidden = true;
+      return;
+    }
+    host.hidden = false;
+    host.append(chipButton("Todo", ""));
+    family.groups.forEach(function (group) {
+      host.append(chipButton(group[1], group[0]));
+    });
+  }
+
+  function chipButton(label, groupId) {
+    var button = element("button", "chip", label);
+    button.type = "button";
+    if ((selection.group || "") === groupId) button.setAttribute("aria-current", "true");
+    button.addEventListener("click", function () {
+      selection.group = groupId;
+      render();
+    });
+    return button;
+  }
+
+  function crumbButton(label) {
+    var button = element("button", "", label);
+    button.type = "button";
+    button.addEventListener("click", showHome);
+    return button;
+  }
+
+  function card(item) {
+    var article = element("article", "card");
+    article.append(shot(item));
+    var body = element("div", "card-body");
+    body.append(element("p", "brand", item.brand));
+    var title = element("h3");
+    var opener = element("button", "open-product", item.name);
+    opener.type = "button";
+    opener.addEventListener("click", function () { openProduct(item.sku); });
+    title.append(opener);
+    var row = element("div", "price-row");
+    row.append(element("p", "price", money(item.price)));
+    row.append(item.stock > 0 ? cartButton(item) : askLink(item, true));
+    var specs = element("div", "card-detail");
+    specs.hidden = true;
+    specs.append(specList(item, CARD_SPEC_LIMIT));
+    var toggle = element("button", "card-detail-toggle", "Ver detalle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.addEventListener("click", function () {
+      var open = specs.hidden;
+      specs.hidden = !open;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Ver menos" : "Ver detalle";
+    });
+    body.append(title, row, stockLine(item), toggle, specs);
+    article.append(body);
+    return article;
+  }
+
+  function cartButton(item) {
+    var buy = element("button", "card-buy", "");
+    buy.type = "button";
+    buy.setAttribute("aria-label", "Agregar al carrito: " + item.name);
+    buy.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h15l-1.5 8h-12z"/><path d="M6 7L5 4H2"/><circle cx="9" cy="19" r="1.3" fill="currentColor" stroke="none"/><circle cx="17" cy="19" r="1.3" fill="currentColor" stroke="none"/></svg><span aria-hidden="true">+</span>';
+    buy.addEventListener("click", function () { addToCart(item, 1, buy); });
+    return buy;
+  }
+
+  function askLink(item, compact) {
+    var link = element("a", compact ? "card-ask" : "ask", compact ? "" : "Consúltalo por WhatsApp");
+    link.href = WHATSAPP_URL + "?text=" + encodeURIComponent("Hola, me interesa " + item.name + " y está agotado.");
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    if (compact) {
+      link.setAttribute("aria-label", "Consultar " + item.name + " por WhatsApp");
+      link.textContent = "WA";
+    }
+    return link;
+  }
+
+  function shot(item) {
+    var figure = element("button", "shot");
+    figure.type = "button";
+    figure.setAttribute("aria-label", item.name);
+    figure.append(productPhoto(item, ""));
+    figure.addEventListener("click", function () { openProduct(item.sku); });
+    return figure;
+  }
+
+  function productPhoto(item, alt) {
+    var image = document.createElement("img");
+    image.src = SCENE_BY_SKU[item.sku] || PRODUCT_PHOTO_DIR + item.sku + ".jpg";
+    image.alt = alt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    return image;
+  }
+
+  function specList(item, limit) {
+    var list = element("ul", "specs");
+    var rows = item.specs || [];
+    var visible = typeof limit === "number" ? rows.slice(0, limit) : rows;
+    visible.forEach(function (pair) {
+      var row = document.createElement("li");
+      var label = document.createElement("span");
+      label.textContent = pair[0];
+      var value = document.createElement("b");
+      value.textContent = pair[1];
+      row.append(label, value);
+      list.append(row);
+    });
+    return list;
+  }
+
+  function stockText(item) {
+    if (item.stock <= 0) return "Agotado";
+    if (item.stock === 1) return "1 disponible";
+    return item.stock + " disponibles";
+  }
+
+  function stockLine(item) {
+    var line = element("p", "stock", stockText(item));
+    if (item.stock <= 0) line.classList.add("is-out");
+    return line;
+  }
+
+  function openProduct(sku) {
+    selection.productId = sku;
+    selection.quantity = 1;
+    render();
+    detail.scrollIntoView({ block: "start" });
+  }
+
+  function renderProduct() {
+    var item = products.filter(function (entry) { return entry.sku === selection.productId; })[0];
+    if (!item) {
+      selection.productId = "";
       selection.screen = "listing";
       render();
+      return;
+    }
+    home.hidden = true;
+    listing.hidden = true;
+    detail.hidden = false;
+    var family = familyById(item.family);
+    var trail = document.getElementById("detail-crumb");
+    trail.replaceChildren(crumbButton("Inicio"));
+    trail.append(document.createTextNode(" / " + family.name));
+    if (item.group) trail.append(document.createTextNode(" / " + groupName(family, item.group)));
+    var panel = document.getElementById("product");
+    panel.replaceChildren();
+    var figure = element("div", "product-shot");
+    figure.append(productPhoto(item, item.name));
+    var copy = element("div", "product-copy");
+    copy.append(element("p", "brand", item.brand), element("h2", "", item.name), element("p", "price", money(item.price)), stockLine(item), specList(item), element("p", "summary", item.summary), element("p", "note", "El precio y la disponibilidad se confirman al pedir."));
+    var purchase = element("div", "purchase");
+    if (item.stock > 0) purchase.append(quantityControl(item), buyButton(item));
+    else purchase.append(askLink(item, false));
+    var meta = element("p", "meta");
+    meta.append(element("span", "", "SKU: " + item.sku), element("span", "", "Categoría: " + family.name + (item.group ? " / " + groupName(family, item.group) : "")));
+    copy.append(purchase, element("p", "added", ""), meta);
+    panel.append(figure, copy);
+  }
+
+  function quantityControl(item) {
+    var wrap = element("div", "quantity");
+    var less = element("button", "", "−");
+    less.type = "button";
+    less.setAttribute("aria-label", "Disminuir cantidad");
+    var field = document.createElement("input");
+    field.type = "number";
+    field.min = "1";
+    field.max = String(Math.max(item.stock, 1));
+    field.value = String(selection.quantity);
+    field.setAttribute("aria-label", "Cantidad");
+    var more = element("button", "", "+");
+    more.type = "button";
+    more.setAttribute("aria-label", "Aumentar cantidad");
+    less.addEventListener("click", function () { setQuantity(item, selection.quantity - 1, field); });
+    more.addEventListener("click", function () { setQuantity(item, selection.quantity + 1, field); });
+    field.addEventListener("change", function () { setQuantity(item, Number(field.value), field); });
+    wrap.append(less, field, more);
+    return wrap;
+  }
+
+  function setQuantity(item, value, field) {
+    var next = Math.min(Math.max(1, value || 1), Math.max(item.stock, 1));
+    selection.quantity = next;
+    field.value = String(next);
+  }
+
+  function buyButton(item) {
+    var button = element("button", "primary", "AGREGAR AL CARRITO");
+    button.type = "button";
+    button.addEventListener("click", function () { addToCart(item, selection.quantity, button); });
+    return button;
+  }
+
+  function addToCart(item, units, source) {
+    if (item.stock <= 0) return;
+    cartUnits += units;
+    var badge = document.getElementById("cart-count");
+    badge.hidden = false;
+    badge.textContent = String(cartUnits);
+    var unitsLabel = cartUnits === 1 ? "1 producto" : cartUnits + " productos";
+    document.getElementById("cart-button").setAttribute("aria-label", "Carrito, " + unitsLabel);
+    var host = source.closest(".product-copy");
+    var note = host ? host.querySelector(".added") : null;
+    var confirmation = item.name + " quedó en el carrito.";
+    if (note) note.textContent = confirmation;
+    else document.getElementById("home-added").textContent = confirmation;
+  }
+
+  function bindPrice() {
+    var minField = document.getElementById("price-min");
+    var maxField = document.getElementById("price-max");
+    var minRange = document.getElementById("range-min");
+    var maxRange = document.getElementById("range-max");
+    [minField, maxField, minRange, maxRange].forEach(function (field) {
+      field.min = String(limits.low);
+      field.max = String(limits.high);
     });
-    document.querySelector(".search").addEventListener("submit", function (event) { event.preventDefault(); });
-    document.getElementById("clear-filters").addEventListener("click", clearFilters);
-    document.getElementById("filter-toggle").addEventListener("click", function () {
-      document.getElementById("filters").classList.toggle("is-open");
-    });
-    document.querySelector(".catalog-toggle").addEventListener("click", function () {
-      setMenu(!document.querySelector(".catalog").classList.contains("is-open"));
-    });
-    document.getElementById("close-menu").addEventListener("click", function () {
+    minField.value = String(limits.low);
+    maxField.value = String(limits.high);
+    minRange.value = String(limits.low);
+    maxRange.value = String(limits.high);
+    minField.addEventListener("change", function () { setPrice(Number(minField.value), selection.priceMax); });
+    maxField.addEventListener("change", function () { setPrice(selection.priceMin, Number(maxField.value)); });
+    minRange.addEventListener("input", function () { setPrice(Number(minRange.value), selection.priceMax); });
+    maxRange.addEventListener("input", function () { setPrice(selection.priceMin, Number(maxRange.value)); });
+  }
+
+  function setPrice(minValue, maxValue) {
+    var low = Math.min(minValue, maxValue);
+    var high = Math.max(minValue, maxValue);
+    selection.priceMin = Math.max(limits.low, low);
+    selection.priceMax = Math.min(limits.high, high);
+    document.getElementById("price-min").value = String(selection.priceMin);
+    document.getElementById("price-max").value = String(selection.priceMax);
+    document.getElementById("range-min").value = String(selection.priceMin);
+    document.getElementById("range-max").value = String(selection.priceMax);
+    render();
+  }
+
+  function menuIsMobile() {
+    return window.matchMedia("(max-width: 60rem)").matches;
+  }
+
+  function placeRail() {
+    var rail = document.querySelector(".rail");
+    var catalog = document.querySelector(".catalog");
+    if (!rail || !catalog) return;
+    var bottom = catalog.getBoundingClientRect().bottom + window.scrollY;
+    rail.style.top = (bottom + 8) + "px";
+  }
+
+  function placeCatalogSearch() {
+    var slot = document.getElementById("catalog-search");
+    var form = document.querySelector(".search");
+    var input = document.getElementById("query");
+    var actions = document.querySelector(".top-actions");
+    if (!slot || !form || !actions) return;
+    if (menuIsMobile()) {
+      if (form.parentNode !== slot) slot.appendChild(form);
+      if (input) input.placeholder = "Buscar";
+      return;
+    }
+    if (form.parentNode !== actions.parentNode) actions.parentNode.insertBefore(form, actions);
+    if (input) input.placeholder = "Busca por producto o marca";
+  }
+
+  function setMenu(open) {
+    var catalog = document.querySelector(".catalog");
+    var toggle = document.querySelector(".catalog-toggle");
+    var panel = document.getElementById("menu-panel");
+    var shade = document.getElementById("menu-backdrop");
+    if (open && !menuIsMobile()) return;
+    if (open) setServices(false, false);
+    catalog.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    panel.inert = menuIsMobile() && !open;
+    if (open) {
+      shade.hidden = false;
+      window.requestAnimationFrame(function () {
+        shade.classList.add("is-open");
+        document.getElementById("close-menu").focus();
+      });
+      return;
+    }
+    shade.classList.remove("is-open");
+    window.setTimeout(function () {
+      if (catalog.classList.contains("is-open")) return;
+      shade.hidden = true;
+    }, 320);
+  }
+
+  function setServices(open, restoreFocus) {
+    openServices.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
       setMenu(false);
-      focusMenuToggle();
+      services.hidden = false;
+      backdrop.hidden = false;
+      window.requestAnimationFrame(function () {
+        services.classList.add("is-open");
+        backdrop.classList.add("is-open");
+        document.getElementById("close-services").focus();
+      });
+      return;
+    }
+    services.classList.remove("is-open");
+    backdrop.classList.remove("is-open");
+    window.setTimeout(function () {
+      if (services.classList.contains("is-open")) return;
+      services.hidden = true;
+      backdrop.hidden = true;
+      if (restoreFocus !== false) openServices.focus();
+    }, 320);
+  }
+
+  function clearContactErrors(form) {
+    form.querySelectorAll(".field-error").forEach(function (node) {
+      node.hidden = true;
+      node.textContent = "";
     });
-    document.getElementById("menu-backdrop").addEventListener("click", function () {
-      setMenu(false);
-      focusMenuToggle();
-    });
-    document.querySelector(".menu-contact").addEventListener("click", function () { setMenu(false); });
-    window.matchMedia("(max-width: 60rem)").addEventListener("change", function () { setMenu(false); });
-    document.getElementById("menu-panel").inert = menuIsMobile();
-    openServices.addEventListener("click", function () { setServices(true); });
-    document.getElementById("close-services").addEventListener("click", function () { setServices(false); });
-    backdrop.addEventListener("click", function () { setServices(false); });
-    document.addEventListener("keydown", function (event) {
-      if (event.key !== "Escape") return;
-      if (document.querySelector(".catalog").classList.contains("is-open")) {
-        setMenu(false);
-        focusMenuToggle();
+  }
+
+  function showContactError(field, text) {
+    var error = document.getElementById(field.id + "-error");
+    error.hidden = false;
+    error.textContent = text;
+  }
+
+  function contactProblem(form) {
+    var name = form.querySelector("#contact-name");
+    var email = form.querySelector("#contact-email");
+    var message = form.querySelector("#contact-message");
+    if (!name.value.trim()) return { field: name, text: "Escribe tu nombre, por favor." };
+    if (!email.value.trim() || !email.checkValidity()) return { field: email, text: "Escribe un correo válido, por favor." };
+    if (!message.value.trim()) return { field: message, text: "Escribe un mensaje, por favor." };
+    return null;
+  }
+
+  function bindContact() {
+    var form = document.getElementById("contact-form");
+    var done = document.getElementById("contact-done");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      done.hidden = true;
+      clearContactErrors(form);
+      var problem = contactProblem(form);
+      if (problem) {
+        showContactError(problem.field, problem.text);
+        problem.field.focus();
         return;
       }
-      setServices(false);
+      form.reset();
+      done.hidden = false;
     });
+  }
 
-    function buildBestsellers() {
-      var host = document.getElementById("best-grid");
-      BEST_SELLER_SKUS.forEach(function (sku) {
-        var item = products.filter(function (entry) { return entry.sku === sku; })[0];
-        if (item) host.append(card(item, true));
-      });
-    }
+  function focusMenuToggle() {
+    document.querySelector(".catalog-toggle").focus();
+  }
 
-    function bindCarousel() {
-      var hero = document.getElementById("hero");
-      var slides = hero.querySelectorAll(".slide");
-      var dots = hero.querySelectorAll(".dot");
-      var pause = document.getElementById("pause-slides");
-      var index = 0;
-      var timer = 0;
-      var held = false;
-      var hovering = false;
-      var focused = false;
-      var offscreen = false;
-      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      function showSlide(next) {
-        index = (next + slides.length) % slides.length;
-        slides.forEach(function (slide, slideNumber) {
-          var active = slideNumber === index;
-          slide.classList.toggle("is-active", active);
-          slide.setAttribute("aria-hidden", active ? "false" : "true");
-          slide.inert = !active;
-        });
-        dots.forEach(function (dot, dotNumber) {
-          if (dotNumber === index) dot.setAttribute("aria-current", "true");
-          else dot.removeAttribute("aria-current");
-        });
-      }
-
-      function stopSlides() {
-        if (!timer) return;
-        window.clearInterval(timer);
-        timer = 0;
-      }
-
-      function startSlides() {
-        stopSlides();
-        if (reduced || held || hovering || focused || offscreen) return;
-        timer = window.setInterval(function () { showSlide(index + 1); }, SLIDE_INTERVAL_MS);
-      }
-
-      hero.querySelector(".prev").addEventListener("click", function () { showSlide(index - 1); });
-      hero.querySelector(".next").addEventListener("click", function () { showSlide(index + 1); });
-      dots.forEach(function (dot, dotNumber) {
-        dot.addEventListener("click", function () { showSlide(dotNumber); });
-      });
-      pause.addEventListener("click", function () {
-        held = !held;
-        pause.setAttribute("aria-pressed", held ? "true" : "false");
-        pause.textContent = held ? "Reanudar" : "Pausa";
-        if (held) stopSlides();
-        else startSlides();
-      });
-      hero.addEventListener("mouseenter", function () {
-        hovering = true;
-        stopSlides();
-      });
-      hero.addEventListener("mouseleave", function () {
-        hovering = false;
-        startSlides();
-      });
-      hero.addEventListener("focusin", function () {
-        focused = true;
-        stopSlides();
-      });
-      hero.addEventListener("focusout", function (event) {
-        if (hero.contains(event.relatedTarget)) return;
-        focused = false;
-        startSlides();
-      });
-      hero.addEventListener("keydown", function (event) {
-        if (event.key === "ArrowLeft") showSlide(index - 1);
-        if (event.key === "ArrowRight") showSlide(index + 1);
-      });
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (entries) {
-          offscreen = !entries[0].isIntersecting;
-          if (offscreen) stopSlides();
-          else startSlides();
-        }, { threshold: 0.2 }).observe(hero);
-      }
-      showSlide(0);
-      startSlides();
-    }
-
-    function bindHome() {
-      document.getElementById("home-button").addEventListener("click", showHome);
-      home.addEventListener("click", function (event) {
-        var destination = event.target.closest("[data-family]");
-        if (!destination) return;
-        showListing(destination.getAttribute("data-family"), destination.getAttribute("data-group"));
-      });
-    }
-
-    buildMenu();
-    buildBrandFilters();
-    bindContact();
-    bindPrice();
-    buildBestsellers();
-    bindCarousel();
-    bindHome();
+  document.getElementById("sort").addEventListener("change", function (event) {
+    selection.sort = event.target.value;
     render();
-  </script>
+  });
+  document.getElementById("only-available").addEventListener("change", function (event) {
+    selection.onlyAvailable = event.target.checked;
+    render();
+  });
+  document.getElementById("query").addEventListener("input", function (event) {
+    selection.query = event.target.value.trim().toLowerCase();
+    selection.productId = "";
+    if (selection.screen === "home") {
+      selection.family = "";
+      selection.group = "";
+      selection.brands = [];
+      syncBrandChecks();
+    }
+    selection.screen = "listing";
+    render();
+  });
+  document.querySelector(".search").addEventListener("submit", function (event) { event.preventDefault(); });
+  document.getElementById("clear-filters").addEventListener("click", clearFilters);
+  document.getElementById("filter-toggle").addEventListener("click", function () {
+    document.getElementById("filters").classList.toggle("is-open");
+  });
+  document.querySelector(".catalog-toggle").addEventListener("click", function () {
+    setMenu(!document.querySelector(".catalog").classList.contains("is-open"));
+  });
+  document.getElementById("close-menu").addEventListener("click", function () {
+    setMenu(false);
+    focusMenuToggle();
+  });
+  document.getElementById("menu-backdrop").addEventListener("click", function () {
+    setMenu(false);
+    focusMenuToggle();
+  });
+  document.querySelector(".menu-contact").addEventListener("click", function () { setMenu(false); });
+  placeCatalogSearch();
+  placeRail();
+  window.addEventListener("resize", function () {
+    placeCatalogSearch();
+    placeRail();
+  });
+  window.matchMedia("(max-width: 60rem)").addEventListener("change", function () {
+    setMenu(false);
+    placeCatalogSearch();
+    placeRail();
+  });
+  document.getElementById("menu-panel").inert = menuIsMobile();
+  openServices.addEventListener("click", function () { setServices(true); });
+  document.getElementById("close-services").addEventListener("click", function () { setServices(false); });
+  backdrop.addEventListener("click", function () { setServices(false); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    if (document.querySelector(".catalog").classList.contains("is-open")) {
+      setMenu(false);
+      focusMenuToggle();
+      return;
+    }
+    setServices(false);
+  });
+
+  function buildBestsellers() {
+    var host = document.getElementById("best-grid");
+    BEST_SELLER_SKUS.forEach(function (sku) {
+      var item = products.filter(function (entry) { return entry.sku === sku; })[0];
+      if (item) host.append(card(item, true));
+    });
+  }
+
+  function bindCarousel() {
+    var hero = document.getElementById("hero");
+    var slides = hero.querySelectorAll(".slide");
+    var dots = hero.querySelectorAll(".dot");
+    var pause = document.getElementById("pause-slides");
+    var index = 0;
+    var timer = 0;
+    var held = false;
+    var hovering = false;
+    var focused = false;
+    var offscreen = false;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function showSlide(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach(function (slide, slideNumber) {
+        var active = slideNumber === index;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", active ? "false" : "true");
+        slide.inert = !active;
+      });
+      dots.forEach(function (dot, dotNumber) {
+        if (dotNumber === index) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+    }
+
+    function stopSlides() {
+      if (!timer) return;
+      window.clearInterval(timer);
+      timer = 0;
+    }
+
+    function startSlides() {
+      stopSlides();
+      if (reduced || held || hovering || focused || offscreen) return;
+      timer = window.setInterval(function () { showSlide(index + 1); }, SLIDE_INTERVAL_MS);
+    }
+
+    hero.querySelector(".prev").addEventListener("click", function () { showSlide(index - 1); });
+    hero.querySelector(".next").addEventListener("click", function () { showSlide(index + 1); });
+    dots.forEach(function (dot, dotNumber) {
+      dot.addEventListener("click", function () { showSlide(dotNumber); });
+    });
+    pause.addEventListener("click", function () {
+      held = !held;
+      pause.setAttribute("aria-pressed", held ? "true" : "false");
+      pause.textContent = held ? "Reanudar" : "Pausa";
+      if (held) stopSlides();
+      else startSlides();
+    });
+    hero.addEventListener("mouseenter", function () {
+      hovering = true;
+      stopSlides();
+    });
+    hero.addEventListener("mouseleave", function () {
+      hovering = false;
+      startSlides();
+    });
+    hero.addEventListener("focusin", function () {
+      focused = true;
+      stopSlides();
+    });
+    hero.addEventListener("focusout", function (event) {
+      if (hero.contains(event.relatedTarget)) return;
+      focused = false;
+      startSlides();
+    });
+    hero.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") showSlide(index - 1);
+      if (event.key === "ArrowRight") showSlide(index + 1);
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        offscreen = !entries[0].isIntersecting;
+        if (offscreen) stopSlides();
+        else startSlides();
+      }, { threshold: 0.2 }).observe(hero);
+    }
+    showSlide(0);
+    startSlides();
+  }
+
+  function bindHome() {
+    document.getElementById("home-button").addEventListener("click", showHome);
+    home.addEventListener("click", function (event) {
+      var destination = event.target.closest("[data-family]");
+      if (!destination) return;
+      showListing(destination.getAttribute("data-family"), destination.getAttribute("data-group"));
+    });
+  }
+
+  buildMenu();
+  buildBrandFilters();
+  bindContact();
+  bindPrice();
+  buildBestsellers();
+  bindCarousel();
+  bindHome();
+  render();
+</script>
 </body>
 </html>
